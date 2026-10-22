@@ -46,8 +46,7 @@ submitting: the build then **fails** on any remaining TODO, so a placeholder can
 never reach a submitted PDF. Search the project for `\TODO` to list them.
 
 ## Look and wording
-- Fonts: Crimson (body) + Fira Sans (name, headings, entry titles, dates); math stays Palatino. Locally,
-  MiKTeX's Source Serif/Sans packages are broken, so avoid them unless MiKTeX is reinstalled.
+- Fonts: Crimson (body) + Fira Sans (name, headings, entry titles, dates); math stays Palatino.
 - Colours are defined at the top of `preamble.tex` (`accent`, `ink`, `muted`, `rule`). Change `accent` to re-theme everything (e.g. `1F3B73` navy).
 - Bullets use your original placement-resume wording; only hnswlib and the RL project are new text.
 
