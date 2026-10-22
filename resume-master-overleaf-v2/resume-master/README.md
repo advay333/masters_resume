@@ -15,6 +15,16 @@ so dates, numbers and titles can never drift between versions.
 2. Menu → **Main document** → pick the variant you want (compiler: pdfLaTeX, the default).
 3. Switch the main document to compile a different variant; all four share the same content.
 
+## Local build (MiKTeX + latexmk)
+From this folder in PowerShell:
+
+    .\build.ps1          # builds all four into build/ and checks page counts
+    .\build.ps1 -Clean   # same, from scratch
+
+Or just `latexmk` (uses `.latexmkrc`: pdfLaTeX, output in `build/`, all four main files).
+latexmk needs Perl; `build.ps1` uses the one bundled with Git for Windows if none is on PATH
+(plain `latexmk` works from Git Bash for the same reason).
+
 ## Where to edit
 - **Contact info, links, global switches:** `config.tex` (empty fields are omitted automatically).
 - **Content:** `sections/*.tex`. Section order per variant: `body.tex`.
