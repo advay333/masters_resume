@@ -6,9 +6,13 @@
 
 % ---------- Fonts ----------
 \usepackage[T1]{fontenc}
-\usepackage[sc]{mathpazo}          % Palatino text + math (same face as before)
+\usepackage{mathpazo}              % math only; text fonts are set below
+\usepackage{crimson}               % body text
+\usepackage[scale=0.88]{FiraSans}  % \sffamily: name, headings, entry titles, dates
+\renewcommand{\familydefault}{\rmdefault}
 \usepackage[final,letterspace=60]{microtype}  % better line breaking; \textls for letter-spacing
 \usepackage{amssymb}
+\usepackage{fontawesome5}          % contact icons in the header
 
 % ---------- Page ----------
 \usepackage[a4paper,left=0.55in,right=0.55in,top=0.4in,bottom=0.55in,footskip=0.3in]{geometry}
@@ -23,10 +27,10 @@
 \usepackage[hyphens]{url}
 \usepackage{hyperref}
 
-\definecolor{accent}{HTML}{7A1F2B}   % oxblood: section titles, bullets, links
-\definecolor{ink}{HTML}{1A1A1A}      % body text
-\definecolor{muted}{HTML}{5A5A5A}    % dates, guides, secondary text
-\definecolor{rule}{HTML}{C9A9AD}     % section rules
+\definecolor{accent}{HTML}{0E4D64}   % deep teal: name, section titles, bullets, dates
+\definecolor{ink}{HTML}{1C1C1C}      % body text
+\definecolor{muted}{HTML}{5F6B73}    % guides, secondary text
+\definecolor{rule}{HTML}{0E4D64}     % section rules
 \definecolor{todo}{HTML}{C00000}
 
 % ---------- Variant toggles ----------
@@ -67,28 +71,28 @@
     {\textcolor{todo}{\textbf{[TODO:~#1]}}}}
 
 % ---------- Section headings ----------
-% Title in letter-spaced small caps, followed by a hairline that fills the rest of the line
-\newcommand{\secfill}[1]{\textls[60]{#1}\enspace{\color{rule}\leaders\hrule height 3.4pt depth -2.8pt\hfill}}
-\titleformat{\section}{\large\scshape\bfseries\color{accent}}{}{0em}{\secfill}
-\titlespacing*{\section}{0pt}{7pt}{3pt}
+% Bold sans title with a full-width rule underneath
+\titleformat{\section}{\sffamily\bfseries\large\color{accent}}{}{0em}{}[\vspace{1pt}{\color{rule}\titlerule[0.7pt]}]
+\titlespacing*{\section}{0pt}{8pt}{3pt}
 
 % ---------- Lists ----------
-\setlist[itemize]{leftmargin=1.1em,label={\color{accent}\raisebox{0.25ex}{\tiny$\blacktriangleright$}},
+% ($\bullet$ rather than \textbullet: MiKTeX's TS1 encoding of some fonts is broken offline)
+\setlist[itemize]{leftmargin=1.1em,label={\color{accent}\small$\bullet$},
                   itemsep=0pt,parsep=0pt,topsep=1pt,partopsep=0pt}
 
 % ---------- Entry macros ----------
 % \entry{Title}{Organisation / context}{Dates}{Second line (guide etc.; may be empty)}
 \newcommand{\entry}[4]{%
   \par\addvspace{4pt}\noindent
-  \textbf{#1}\ifstrempty{#2}{}{\enspace{\color{muted}\textbullet}\enspace\textit{#2}}%
-  \hfill{\small\color{muted}\textsc{#3}}\par
+  {\sffamily\bfseries #1}\ifstrempty{#2}{}{\enspace{\color{muted}|}\enspace\textit{#2}}%
+  \hfill{\sffamily\small\color{accent}#3}\par
   \ifstrempty{#4}{}{\noindent{\small\itshape\color{muted}#4}\par}\vspace{1pt}}
 
 % \award{text}{year}  -- one-line honours / activity item
-\newcommand{\award}[2]{\item #1\hfill{\small\color{muted}#2}\ignorespaces}
+\newcommand{\award}[2]{\item #1\hfill{\sffamily\small\color{accent}#2}\ignorespaces}
 
 % \skillline{Label}{items}
-\newcommand{\skillline}[2]{\par\noindent{\color{accent}\textbf{#1:}} #2\par}
+\newcommand{\skillline}[2]{\par\noindent{\sffamily\bfseries\color{accent}#1:} #2\par}
 
 % Publication list: [1], [2] ... with hanging indent
 \newlist{publist}{enumerate}{1}
@@ -99,7 +103,7 @@
 \fancyhf{}
 \renewcommand{\headrulewidth}{0pt}
 \iftoggle{onepage}{}{%
-  \fancyfoot[R]{\small\color{muted}\myname\ \textbar\ Page \thepage\ of \pageref*{LastPage}}}
+  \fancyfoot[R]{\sffamily\small\color{muted}\myname\ \textbar\ \thepage/\pageref*{LastPage}}}
 \fancypagestyle{firstpage}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}}
 
 \hypersetup{colorlinks=true,urlcolor=ink,linkcolor=ink,

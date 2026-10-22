@@ -1,19 +1,21 @@
 % ---------------- Header ----------------
+% Left: name, optional tagline, research interests. Right: contact lines with icons
+% (any empty field in config.tex is omitted).
 \thispagestyle{firstpage}
-\begin{center}
-  {\fontsize{24}{28}\selectfont\scshape\color{accent}\textls[120]{\myname}}\\[4pt]
-  \ifdefempty{\mytagline}{}{{\small\itshape \mytagline}\\[2pt]}
-  {\small
-    \def\sep{}%
-    \newcommand{\contact}[2]{\ifdefempty{#1}{}{\sep #2\gdef\sep{\enspace{\color{rule}\textbar}\enspace}}}%
-    \contact{\myemail}{\href{mailto:\myemail}{\myemail}}%
-    \contact{\myphone}{\myphone}%
-    \contact{\mywebsite}{\href{https://\mywebsite}{\mywebsite}}%
-    \contact{\mygithub}{\href{https://github.com/\mygithub}{github.com/\mygithub}}%
-    \contact{\mylinkedin}{\href{https://www.linkedin.com/in/\mylinkedin-50b015288}{linkedin.com/in/\mylinkedin}}%
-    \contact{\myscholar}{\href{\myscholar}{Google Scholar}}%
-  }\\[5pt]
-  {\color{rule}\rule{0.35\linewidth}{0.4pt}}\\[3pt]
-  {\small\itshape Research interests: \myinterests}
-\end{center}
-\vspace{-4pt}
+\newcommand{\contact}[3]{\ifdefempty{#1}{}{#2\enspace{\color{accent}#3}\\[1pt]}}
+\noindent
+\begin{minipage}[b]{0.62\linewidth}
+  {\sffamily\bfseries\fontsize{28}{32}\selectfont\color{accent}\myname}\\[4pt]
+  \ifdefempty{\mytagline}{}{{\small\itshape \mytagline}\\[2pt]}%
+  {\small\itshape\color{muted}\myinterests}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.36\linewidth}\raggedleft\sffamily\small
+  \contact{\myemail}{\href{mailto:\myemail}{\myemail}}{\faEnvelope}%
+  \contact{\myphone}{\myphone}{\faPhone}%
+  \contact{\mywebsite}{\href{https://\mywebsite}{\mywebsite}}{\faGlobe}%
+  \contact{\mygithub}{\href{https://github.com/\mygithub}{github.com/\mygithub}}{\faGithub}%
+  \contact{\mylinkedin}{\href{https://www.linkedin.com/in/\mylinkedin-50b015288}{linkedin.com/in/\mylinkedin}}{\faLinkedin}%
+  \contact{\myscholar}{\href{\myscholar}{Google Scholar}}{\faGraduationCap}%
+\end{minipage}\par
+\vspace{4pt}{\color{accent}\rule{\linewidth}{1.6pt}}\par
+\vspace{-6pt}
