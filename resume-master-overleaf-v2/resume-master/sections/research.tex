@@ -1,0 +1,125 @@
+% ---------------- Research and Selected Projects ----------------
+% Order = relevance to computer architecture / AI hardware.
+% \pick{short (one-page)}{long (A and C)};  \notB{...} drops a bullet from the one-page.
+\section{Research and Selected Projects}
+
+% ------------------------------------------------------------------
+\entry{Prefetching for Graph-Based Vector Search}{Course Project, Advanced Computer Architecture}{Oct -- Nov 2026}%
+      {Guide: Prof.\ Biswabandan Panda, Dept.\ of Computer Science \& Engineering}
+\begin{itemize}
+  \item Studied the memory access patterns of \textbf{HNSW} graph search in \textbf{hnswlib}, where irregular
+        neighbour-list traversals limit conventional stride \& stream prefetchers
+  \item Designing a graph-aware \textbf{hardware prefetcher} in \textbf{ChampSim} \& comparing it against
+        \TODO{baseline prefetchers}\notB{ on \TODO{IPC, LLC MPKI, accuracy \& coverage}}
+  \item \TODO{Headline result}
+\end{itemize}
+
+% ------------------------------------------------------------------
+\entry{Superscalar Processor in VHDL}{Course Project, Processor Design}{Jan -- Apr 2026}%
+      {Guide: Prof.\ Virendra Singh, Dept.\ of Electrical Engineering}
+\begin{itemize}
+  \onlyC{\item Built \textbf{multi-cycle \& 6-stage pipelined} IITB-RISC cores with \textbf{data forwarding, stalls, \&
+        control-hazard resolution}}
+  \item Co-developed an out-of-order 2-way superscalar processor with distributed reservation stations,
+        \textbf{register renaming}, branch prediction, a reorder buffer for in-order commits \& a store buffer for
+        \textbf{load forwarding}
+  \item \pick{Implemented dynamic branch prediction using a \textbf{branch target buffer}, \textbf{pattern history table}
+        \& counter FSMs}%
+        {Contributed to the \textbf{fetch stage}, \textbf{4 execution pipelines} (dual ALU, branch, LSU), the load
+        forwarding logic \& dynamic branch prediction using a branch target buffer, pattern history table, \& 2-bit
+        saturating counter FSMs}
+  \notB{\item Built \textbf{split-flag register renaming} with separate zero \& carry register files \& a
+        \textbf{4-lane common data bus}}
+  \notB{\item Verified functional correctness across 23 instruction-level testbenches using a \textbf{custom Python
+        assembler}}
+\end{itemize}
+
+% ------------------------------------------------------------------
+\entry{LLM Compression for Efficient Inference}{Course Project, Efficient AI}{Aug 2026 -- Ongoing}%
+      {Guide: Prof.\ Aditya Desai, Dept.\ of Computer Science \& Engineering}
+\begin{itemize}
+  \item Compressed \textbf{Qwen-3.5-4B Math} via \textbf{pruning} \& \textbf{quantization} to reduce model size while
+        preserving accuracy
+  \onlyC{\item Analyzed techniques such as projection-based learning, knowledge distillation \& parameter efficient
+        fine-tuning}
+  \notB{\item Presented a seminar on recent KV-cache compression methods (Compactor, DuoAttention, KVzip, Q-Filters)}
+  \item \TODO{Result: size reached \& accuracy retained at each target}
+\end{itemize}
+
+% ------------------------------------------------------------------
+\entry{Systems for Machine Learning}{Course Project, Systems for Machine Learning}{Jan -- Apr 2026}%
+      {Guide: Prof.\ Mythili Vutukuru, Dept.\ of Computer Science \& Engineering}
+\begin{itemize}
+  \item Built \textbf{KV-cache} management for the \textbf{nanoGPT-124M} model in PyTorch achieving a speedup of
+        $\sim$5.3 times
+  \notB{\item Wrote \textbf{CUDA} kernels for \textbf{matrix multiplication} \& a 2-layer \textbf{MLP} using
+        \textbf{tiling} \& streams}
+  \item \pick{Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \&
+        register-level \textbf{online softmax}}%
+        {Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \& register-level
+        \textbf{online softmax} with numerical error $\le 10^{-3}$, \& added \textbf{gradient checkpointing} to a
+        4-layer MLP achieving $\sim$9\% reduction in activation memory}
+  \onlyC{\item Analyzed the distributed-training stack including \textbf{data, tensor, pipeline \& context
+        parallelism}, \textbf{ZeRO/FSDP} sharding (stages 1--3), pipeline schedules such as \textbf{GPipe, PipeDream}
+        1F1B \& \textbf{NCCL} collective communication
+  \item Studied prefill/decode phases \& TTFT/TPOT metrics, \textbf{PagedAttention/vLLM} (paged KV-cache),
+        \textbf{chunked prefill} (Sarathi-Serve), speculative decoding, \& KV-cache compression (GQA, quantization) in
+        LLM serving systems}
+\end{itemize}
+
+% ------------------------------------------------------------------
+\entry{Matrix Computation Unit}{Course Project, VLSI Design}{Oct -- Nov 2025}%
+      {Guide: Prof.\ Laxmeesha Somappa, Dept.\ of Electrical Engineering}
+\begin{itemize}
+  \notB{\item Designed a Matrix Computation Unit capable of computing \textbf{inverse, multiplication, addition, \&
+        transpose} on matrices up to 3$\times$3 in size, composed of 8-bit integers, equipped with a \textbf{random
+        access memory} in Verilog}
+  \item Utilized \textbf{systolic arrays} for faster matrix multiplication using a sequential data entry module \& a
+        controller
+  \notB{\item Implemented \textbf{Kogge-Stone adders} \& a \textbf{Wallace multiplier}, used in the systolic array's
+        processing elements}
+  \item Performed \textbf{logic synthesis} \& \textbf{physical design} using \textbf{Cadence Innovus} \& verified the
+        post-design RTL
+  \onlyC{\item Achieved up to 100\,MHz of clock frequency with 4.43\,ns setup slack \& 0.007\,ns hold slack with 0
+        violations}
+\end{itemize}
+
+% ------------------------------------------------------------------
+\notB{%
+\entry{Learning Multi-Hop Table Reasoning through RL}{Course Project, Optimization in ML}{Aug 2026 -- Ongoing}%
+      {Guide: Prof.\ Ganesh Ramakrishnan, Dept.\ of Computer Science \& Engineering}
+\begin{itemize}
+  \item Formulated multi-table, multi-hop question answering (\textbf{MMQA}) as a sequential entity-selection problem
+        that feeds only the selected rows to a frozen LLM reader
+  \item Training a pointer-network policy using \textbf{PPO} with potential-based reward shaping from gold SQL
+        prefixes, \& comparing \textbf{PPO} vs \textbf{GRPO} under sparse \& shaped rewards \TODO{result}
+\end{itemize}
+}
+
+% ------------------------------------------------------------------
+\notB{%
+\entry{Simulation of Coulomb Blockade}{IIT Bombay}{Jan -- Apr 2026}%
+      {Guide: Prof.\ Bhaskaran Muralidharan, QuICST, Dept.\ of Electrical Engineering}
+\begin{itemize}
+  \item \textbf{Modelled quantum dot Hamiltonians} incorporating valley degrees of freedom \& spin-orbit coupling,
+        \notC{\& simulated electron transport in Si, Ge \& GaAs quantum dots to plot the Coulomb diamonds}\onlyC{to
+        derive energy levels depending on experimental conditions}
+  \onlyC{\item \textbf{Simulated electron transport} in Si, Ge \& GaAs quantum dots using rate \& master equations,
+        incorporating Coulomb interaction \& magnetic field effects, \& plotted the Coulomb diamonds}
+  \onlyC{\item Verified the Coulomb blockade behavior by varying experimental conditions \& presented the simulation
+        results}
+\end{itemize}
+}
+
+% ------------------------------------------------------------------
+% Not yet ready -- switch on with \settoggle{showfuture}{true} in config.tex
+\future{%
+\entry{Grokking and the Average Gradient Outer Product}{\TODO{context}}{\TODO{dates}}{Guide: \TODO{Prof.\ name}}
+\begin{itemize}
+  \item \TODO{Online progress measures for grokking based on AGOP; result}
+\end{itemize}
+\entry{Linear ODEs with Compactly Supported Solutions}{\TODO{context}}{\TODO{dates}}{Guide: \TODO{Prof.\ name}}
+\begin{itemize}
+  \item \TODO{Extension of the SPCOM 2026 paper; result}
+\end{itemize}
+}

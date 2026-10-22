@@ -1,0 +1,44 @@
+# Grad-application resume / CV — master source
+
+One source, four outputs. Every fact lives in exactly one place (`sections/*.tex`),
+so dates, numbers and titles can never drift between versions.
+
+| Main file            | Output                                   | Pages | Use for |
+|----------------------|------------------------------------------|-------|---------|
+| `resume_phd.tex`     | A-PhD research resume                    | 2     | US/Asia PhD applications |
+| `resume_ms.tex`      | A-MS research resume (+ course grades, no seminars) | 2 | Research MS (Berkeley, Stanford, CMU, GT, NUS) |
+| `resume_onepage.tex` | B condensed resume                       | 1     | Hard 1-page caps, faculty cold emails |
+| `cv_full.tex`        | C full academic CV                       | 3–4   | ETH / EPFL (continuous history from school), website |
+
+## Overleaf
+1. New Project → Upload Project → upload the zip.
+2. Menu → **Main document** → pick the variant you want (compiler: pdfLaTeX, the default).
+3. Switch the main document to compile a different variant; all four share the same content.
+
+## Where to edit
+- **Contact info, links, global switches:** `config.tex` (empty fields are omitted automatically).
+- **Content:** `sections/*.tex`. Section order per variant: `body.tex`.
+- **Layout / macros:** `preamble.tex`.
+
+### Variant helpers (use inside any section file)
+| Macro | Shows text in |
+|---|---|
+| `\notB{...}` | everything except the 1-page |
+| `\onlyB{...}` | 1-page only |
+| `\onlyC{...}` / `\notC{...}` | full CV only / everything except full CV |
+| `\onlyMS{...}`, `\onlyPhD{...}` | A-MS only, A-PhD only |
+| `\pick{short}{long}` | short in the 1-page, long elsewhere |
+| `\future{...}` | only when `showfuture` is true (grokking/AGOP, compact-support ODEs) |
+
+## Placeholders
+`\TODO{...}` prints in red. Set `\settoggle{final}{true}` in `config.tex` before
+submitting: the build then **fails** on any remaining TODO, so a placeholder can
+never reach a submitted PDF. Search the project for `\TODO` to list them.
+
+## Look and wording
+- Colours are defined at the top of `preamble.tex` (`accent`, `ink`, `muted`, `rule`). Change `accent` to re-theme everything (e.g. `1F3B73` navy).
+- Bullets use your original placement-resume wording; only hnswlib and the RL project are new text.
+
+## Page budget check
+After filling results, recompile each main file and confirm: PhD/MS = 2 pages,
+one-page = 1 page, CV ≤ 4. Current slack: PhD ≈ 4 lines, MS ≈ 7, one-page ≈ 3.

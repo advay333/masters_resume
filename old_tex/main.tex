@@ -1,0 +1,434 @@
+% ---------- Document class ----------
+\documentclass[10.5pt]{article}
+
+% ---------- Page geometry (do NOT change) ----------
+\usepackage[a4paper,bottom=0.25in,left=0.55in,right=0.55in,top=0in]{geometry}
+
+% ---------- Core font / input ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{palatino}             % Main text font (used consistently throughout)
+
+% ---------- General utilities ----------
+\usepackage{graphicx}
+  \graphicspath{{images/}}
+\usepackage{xcolor}
+\definecolor{forest}{HTML}{631818} % Dark maroon (name retained for backward compatibility)
+
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{url}
+
+% ---------- Page layout ----------
+\pagestyle{empty}
+\raggedbottom
+\textheight=9.75in
+
+% ---------- Colours ----------
+\definecolor{mygrey}{gray}{0.82}
+
+% ---------- List spacing ----------
+\setlength{\tabcolsep}{0pt}
+\renewcommand\labelitemi{\raisebox{0.4ex}{\tiny$\bullet$}}
+\renewcommand\labelitemii{$\cdot$}
+
+% ---------- Custom commands ----------
+\newcommand{\ressubheading}[3]{%
+  \begin{tabular*}{6.62in}{l @{\extracolsep{\fill}} r}
+    \textsc{\textbf{#1}} & \textsc{\textit{[#2]}} \\
+  \end{tabular*}\vspace{-8pt}}
+\newcommand{\xfilll}[2][1ex]{%
+  \dimen0=#2\advance\dimen0 by #1
+  \leaders\hrule height \dimen0 depth -#1\hfill}
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}
+\renewcommand{\subsection}[4]{%
+  \def\temp{#4}%
+  \vspace{2pt}%
+  {\large
+   {\color{black}\textbf{#1}} \,|\, {\sl #2}\small\hfill{\textit{(#3)}}%
+   \ifx\temp\empty\else\\[0.1em]\fontsize{11}{13.2}\selectfont\sl #4\fi}}
+
+% ==========================================================
+\begin{document}
+\newgeometry{bottom=6.4mm,left=14.11mm,right=14.11mm,top=62.74mm}
+
+
+% ------------------ BEGIN RESUME CONTENT ------------------
+\hspace{-5mm}Completed a \textbf{Minor in Computer Science \& Engineering} with a CPI of 9.2
+\vspace{-4mm}
+
+\section*{\color{blue}Scholastic Achievements\xfilll[0pt]{0.5pt}}
+\vspace{-7pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item \textbf{Received Institute Academic Prize}, awarded to the \textbf{top 47 out of 1,400 students} at IIT Bombay\hfill{\sl\small(2024)}
+    \item Received an \textbf{AP grade} in Introduction to Classical \& Quantum Physics, awarded to 11 out of 673 students\hfill{\sl\small(2024)}
+    \item Secured \textbf{All India Rank 404} in the Joint Entrance Examination (JEE) Advanced out of 180,000+ candidates\hfill{\sl\small(2023)}
+    \item Scored \textbf{100\% in Physics} \& secured \textbf{All India Rank 730} in JEE Mains among 1.1 million+ students\hfill{\sl\small(2023)}
+    \item Recipient of the \textbf{National Talent Search Exam Scholarship}, awarded to $\sim$2000 students in India\hfill{\sl\small(2021)}
+\end{itemize}
+\vspace{-9mm}
+
+\section*{\color{blue}Experience\xfilll[0pt]{0.5pt}}
+\vspace{-13pt}
+\subsection{\color{forest}SWE Intern, Google India}{Google Cloud}{May 2026-Ongoing}{}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Automated the placement of Mixed Integer Programming solver orders for de-fragmentation of the fleet machines
+\item Optimized order selection based on live datacenter constraints to improve reliability of scheduled executions
+\item Collaborated with team members to make the automation framework robust and extensible for other solvers
+\end{itemize}
+\vspace{-2mm}
+
+\section*{\color{blue}Publication\xfilll[0pt]{0.5pt}}
+\vspace{-13pt}
+
+\subsection{\color{forest}Modelling Bandlimited Signals in Self-Dual Differential Equations}
+{\textit{Accepted, SPCOM 2026, IISc Bangalore}}{Jan-Apr 2026}{}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Co-authored a signal processing paper establishing that bandlimitedness of a signal is governed by \textbf{non-analyticity (singularities)} of its Fourier transform at the band edges, for solutions of weakly self-dual ODEs
+
+    \item Derived a \textbf{sufficient condition} for inducing bandlimitedness in arbitrary ODEs via a differential operator $(\partial_t^2 + \Omega_0^2)$, demonstrated on the sinc, Bessel, and prolate spheroidal wave functions
+\end{itemize}
+\vspace{-2mm}
+% ----------------------------------------------------------
+\section*{\color{blue}Quantum Computing\xfilll[0pt]{0.5pt}}
+\vspace{-13pt}
+
+\subsection{\color{forest}Quantum Computing \& Quantum Information}{Summer of Science}{May-July 2024}{\textit{Maths \& Physics Club, IIT Bombay}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Built a solid foundation in \textbf{linear algebra} and \textbf{quantum mechanics} principles \& their usage in quantum computing
+    \item Gained a solid grasp of \textbf{quantum circuits} \& the Quantum Fourier Transform along with its applications
+    \item Applied this knowledge to understand \textbf{phase estimation} along with \textbf{Grover's algorithm} \& \textbf{Shor's algorithm}
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Machine Learning in the Quantum Realm}{Seasons of Code}{May-July 2024}{\textit{Web \& Coding Club, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Gained hands-on experience in quantum system \& circuit simulation using \textbf{Qiskit} \& \textbf{Pennylane}
+    \item Studied neural networks \& deep learning fundamentals, implementing models with \textbf{PyTorch}
+    \item Developed a foundational understanding of \textbf{Quantum Machine Learning (QML)} concepts \& workflows
+    \item Simulated a \textbf{classifier} using the \textbf{data reuploading technique} on a single-qubit circuit using \textbf{Pennylane}
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Simulation of Coulomb Blockade}{IIT Bombay}{Jan-Apr 2026}{\textit{Guide: Prof. Bhaskaran Muralidharan, QuICST, Dept. of Electrical Engineering, IIT Bombay}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item \textbf{Modelled quantum dot Hamiltonians} incorporating valley degrees of freedom and spin-orbit coupling to derive energy levels depending on experimental conditions
+    \item \textbf{Simulated electron transport} in Si, Ge and GaAs quantum dots using rate-equation \& master-equations, incorporating Coulomb interaction \& magnetic field effects and successfully plotted the Coulomb diamonds
+    \item Verified the Coulomb blockade behavior by varying experimental conditions and presented the simulation results
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Trading Classical and Quantum Computational Resources}{IIT Bombay}{Jan-Apr 2026}{\textit{Literature Review for course Advanced Quantum Information and Computation, Prof. Sai V}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+
+\item Presented analysis of Bravyi--Smith--Smolin (\textit{Phys. Rev. X} 2016) on classical simulation of quantum circuits, covering stabilizer rank decomposition and Pauli-based computation (PBC) as a universal model for quantum computation
+
+\item Reconstructed and presented the proof of a $2^{0.94n}\text{poly}(n)$-time classical simulation algorithm for $n$-qubit PBC, detailing the stabilizer-rank decomposition of magic states for computing stabilizer-state inner products in $O(n^3)$
+
+\item Studied the four interlinked theorems (sparse-circuit reduction, Clifford+T to PBC conversion, virtual-qubit elimination, and classical simulation complexity) relating quantum resource counts to classical simulation cost
+\end{itemize}
+\vspace{-2mm}
+
+\vspace{-5mm}
+\section*{\color{blue}Computer Science\xfilll[0pt]{0.5pt}}
+\vspace{-13pt}
+
+\subsection{\color{forest}Reinforcement Learning}{Summer of Science}{May-July 2025}{\textit{Maths \& Physics Club, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Learned about \textbf{multi-armed bandits} \& implemented strategies such as \textbf{KL-UCB} and \textbf{Thompson Sampling}
+\item Understood \textbf{MDPs} along with techniques such as \textbf{linear programming, value iteration \& policy iteration}
+\item Acquired knowledge of fundamental reinforcement learning algorithms such as \textbf{TD($\lambda$) with eligibility traces} for prediction \& \textbf{Q-Learning, SARSA} for control along with \textbf{policy search algorithms}
+\end{itemize}
+
+\hspace{-5mm}\subsection{\color{forest}Centralized Intelligence for a Dynamic Swarm}{Inter IIT Tech Meet 13.0}{Nov-Dec 2024}{\textit{Problem Statement: Kalyani Group Bharat Forge, \textbf{secured third place} among teams from all IITs}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed a multi-agent path-planning system using a hybrid \textbf{CBS (Conflict-Based Search)} \& \textbf{NMPC (Non-Linear Model Predictive Control)}, achieving conflict-free navigation \& real-time dynamic obstacle avoidance
+\item Simulated \& validated the system in \textbf{ROS2 Humble \& Gazebo} by integrating perception \& SLAM, demonstrating reliable performance in \textbf{dynamic warehouse scenarios} with \textbf{unpredictable obstacles}
+\item Integrated task allocation into a \textbf{LLM-powered chatbot} interface, enabling seamless natural language control
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Information \& Coding Theory}{Learners Space, IIT Bombay}{June-July 2025}{\textit{Maths \& Physics Club, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Learnt fundamental information-theoretic concepts such as \textbf{entropy, AEP, KL divergence \& mutual information}
+\item Understood channels \& \textbf{Shannon's coding theorem} along with \textbf{Huffman encoding} \& \textbf{Hamming codes}
+\end{itemize}
+
+\hspace{-5mm}\subsection{\color{forest}Exploring Applications of Wavelet Transform in Pairs Trading}{IIT Bombay}{Jan-June 2025}{\textit{Guide: Prof. Sudeep Bapat, SOM, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Conducted in-depth study of wavelet transform fundamentals, with a focus on \textbf{MODWT (Maximal Overlap Discrete Wavelet Transform)} \& its applications in \textbf{financial data filtering}
+
+\item Developed a \textbf{pairs trading strategy} by integrating \textbf{least distance methods} for pair selection \& \textbf{wavelet filtering} for data denoising, implemented \& backtested using \textbf{daily closing price} data of NIFTY 50 stocks sourced via \textbf{yfinance}
+
+\item Experimented with \textbf{rolling window strategies} and performed empirical analysis on key parameters, including \textbf{training period, testing period, \& wavelet function selection}, to optimize trading performance
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Summer of Quant}{IIT Bombay}{June-July 2025}{\textit{Quant Community, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Developed fundamentals such as \textbf{probability, stochastic processes, \& the Black-Scholes model}
+\item Learned about the workings of the stock market \& investing along with a deep dive into \textbf{technical analysis}
+\item Studied relevant strategies such as \textbf{exponential smoothing, moving averages, trend analysis \& forecasting techniques} in time series; understood \textbf{futures contracts, forward contracts, pricing models} \& hedging
+\end{itemize}
+\vspace{-2mm}
+
+\vspace{-5mm}
+\section*{\color{blue}Electrical Engineering\xfilll[0pt]{0.5pt}}
+\vspace{-13pt}
+\subsection{\color{forest}Superscalar Processor in VHDL}{Course Project, Processor Design}{Oct-Nov 2025}{\textit{Guide: Prof. Virendra Singh, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Co-developed an out-of-order 2-way superscalar processor (IITB-RISC ISA) in VHDL with distributed reservation stations, register renaming, and a reorder buffer for precise in-order commit; designed the \textbf{fetch stage}, \textbf{3 execution pipelines} (dual ALU, branch, LSU), and \textbf{branch prediction} logic
+
+\item Implemented split-flag register renaming (separate zero/carry rename domains) and a 4-lane common data bus for same-cycle broadcast wakeup across ALU, branch, and load/store reservation stations
+
+\item Verified functional correctness across 23 instruction-level cycle-accurate testbenches (arithmetic, branch, load/store-multiple, jump-and-link) using a custom Python assembler built for the IITB-RISC ISA
+\end{itemize}
+\vspace{-2mm}
+
+\subsection{\color{forest}GaN / AlGaN HEMTs and SLCFETs}{Course Project, Compound Semiconductors}{Oct-Nov 2025}{\textit{Guide: Prof. Apurba Laha, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Conducted a literature review of existing GaN HEMT structures and simulated two in Silvaco TCAD
+\item Performed IV characterization of the simulated devices and verified the obtained curves theoretically
+\item Completed a literature review of Super Lattice Castellated (SLC) FETs and understood their working
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Matrix Computation Unit}{Course Project 2, VLSI Design}{Oct-Nov 2025}{\textit{Guide: Prof. Laxmeesha Somappa, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed a Matrix Computation Unit capable of computing inverse, transpose, addition, and multiplication on matrices up to 3x3 in size, composed of 8-bit integers, equipped with a random access memory in Verilog
+\item Utilized systolic arrays for faster matrix multiplication using a sequential data entry module and a controller
+\item Implemented Kogge-Stone adders and a Wallace multiplier, used in the processing elements of the systolic array
+\item Performed logic synthesis and physical design using Cadence Innovus and verified the post-design RTL
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Layout and Characterization}{Course Project 1, VLSI Design}{Aug-Sept 2025}{\textit{Guide: Prof. Laxmeesha Somappa, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed layouts using Magic and the Sky130A PDK for elements such as DFF, NAND, and Buffer, and generated netlists
+\item Performed characterization of power, timing, and capacitances using NGSPICE for generating LEF and LIB files
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}MIPS Architecture Pipelined Processor}{Course Project, Microprocessors}{April-May 2025}{\textit{Guide: Prof. V. Raj Babu, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Implemented a structural model of a 16-bit, 5-stage pipelined CPU with ALU \& JUMP instructions in VHDL
+\item Verified functional correctness by initializing memory with test instructions/programs and validating outputs
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}MIPS Pipelined Processor in Verilog}{Self Project}{June-July 2025}{\textit{Reference: Hardware Modeling in Verilog HDL course on NPTEL}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Improved upon the course project above with a 5-stage pipelined \textbf{32-bit processor in Verilog}
+\item Implemented a \textbf{word-addressable memory of 1024 4-byte cells}, supporting ALU, branch, and jump instructions
+\item Added 1-bit flags to prevent two post-branch instructions from changing state, in order to \textbf{mitigate control hazards}
+\item Verified designs via simulation in \textbf{Icarus Verilog \& GTKWave} \& implemented programs on it
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}SPI Communication on FPGA}{Course Project, Digital Circuits Laboratory}{Nov 2024}{\textit{Guide: Prof. Saurabh Lodha, Dept. of Electrical Engineering}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Designed a \textbf{FPGA-based} signal-regeneration system in VHDL to interface with \textbf{MCP3008 ADC} \& \textbf{MCP4921 DAC}
+    \item Implemented the SPI protocol on an FPGA board, enabling data transfer among ADC, DAC, \& LCD display
+    \item Validated sine-wave reconstruction by sampling \& regenerating analog signals with high resolution
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}SPI and UART on 8051 Microprocessors}{Course Project, Microprocessors Lab}{April-May 2025}{\textit{Guide: Prof. Sachin Patkar, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed \textbf{SPI-based communication} between two \textbf{8051 microcontroller} boards using a main-subnode scheme
+\item Built a \textbf{UART interface} for asynchronous serial I/O using \textbf{Tera Term}, enabling real-time input/output interaction
+\item Implemented \textbf{addition \& MAC operations} using \textbf{Embedded C and 8051 Assembly} for low-level execution
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Multicycle RISC Processor}{Course Project, Digital Systems}{Nov 2024}{\textit{Guide: Prof. Virendra Singh, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Implemented a \textbf{16-bit multicycle RISC processor in VHDL} with 8 general purpose registers \& a byte-addressable memory of 256 bytes, \textbf{supporting instructions including ALU-type, branches \& jumps}
+\item \textbf{Optimized the finite state machine of the controller} and wrote a structural description of the processor to enable correct implementation of the 15 16-bit instructions from the provided instruction set architecture
+\item Validated processor functionality across all 15 instructions via targeted memory-initialized test programs
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Morphobot (Drone + Rover)}{Summer Project}{May-July 2024}{Mars Rover Team, IIT Bombay}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Conducted a literature review of existing Morphobot models \& analyzed their relevance to the problem statement
+    \item Learned about firmware design of drones \& flight-controller modules such as \textbf{Ardupilot} \& MAVROS
+    \item Designed the electrical architecture of the Morphobot in a team of three \& presented to mentors
+\end{itemize}
+\vspace{-2mm}
+
+\vspace{-7mm}
+
+% ----------------------------------------------------------
+\section*{\color{blue}Positions of Responsibility\xfilll[0pt]{0.5pt}}
+\vspace{-12pt}
+
+\subsection{\color{forest}Electrical Design Engineer}{Electrical Subsystem, Mars Rover Team, IIT Bombay}{Oct 2023-May 2025}{\textit{Guide: Prof. PJ Guruprasad, Department of Aerospace Engineering, IIT Bombay}\\\textit{A team of 40+ students that designs \& fabricates Mars rover prototypes for international rover competitions}}
+
+\textbf{PCB Design}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Studied ESP32 \& a multi-channel servo driver to design a \textbf{compact PCB} integrating both
+    \item Created the PCB in \textbf{Fusion 360}, improving debugging ease \& space optimization
+\end{itemize}
+\vspace{-2mm}
+
+\textbf{ROS2 Humble}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Leveraged \textbf{ROS2} with \textbf{Gazebo} to control an obstacle-avoidance bot in simulation
+    \item Used custom ROS2 messages to implement \textbf{ArUco} tag detection via \textbf{OpenCV} in a server-client setting
+\end{itemize}
+\vspace{-2mm}
+
+\textbf{Antenna Tracker}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Reviewed existing antenna-tracker designs \& chose \textbf{GNSS} control for automated tracking
+    \item Implemented \textbf{GPS/GNSS}-based servo control using \textbf{Raspberry Pi 4B} \& \textbf{ROS2} on Ubuntu
+\end{itemize}
+\vspace{-2mm}
+
+\textbf{RTK/DGNSS Implementation}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Migrated the rover GPS module from \textbf{ROS} to \textbf{ROS2} for integration with the main software
+    \item Implemented \textbf{RTK/DGNSS} using a second GPS module for the base \& conducted preliminary testing
+    \item Designed a map display with Python's \textbf{TKinter} to show rover location \& heading
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\textbf{PID Control on Robotic Arm}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Implemented \textbf{PID control} for the shoulder \& elbow joints of a robotic arm using \textbf{ROS2} nodes
+\item Extensively tuned the PID constants along with carefully adjusting the update frequency of the module
+\item Implemented a \textbf{position-holding algorithm} using PID to \textbf{maintain the position of DC motors} when not in use
+\end{itemize}
+\vspace{-2mm}
+
+\hspace{-5mm}\subsection{\color{forest}Department Academic Mentor}{Electrical Engineering, IIT Bombay}{July 2025-Ongoing}{Part of a 40+ member team helping onboard new sophomores}
+\vspace{-2mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Selected from 130+ candidates to guide upcoming sophomores based on a comprehensive interview process
+\item Providing mentorship to 10 sophomore students, helping them navigate academic and extracurricular decisions and curriculum planning
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Learners Space on Quantum Computing}{Career Cell, IIT Bombay}{June-July 2025}{Maths \& Physics Club, IIT Bombay}
+\vspace{-2mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Conducted a 4-week course on quantum computing algorithms \& their implementation using \textbf{Qiskit}
+\item Graded \& helped design written \& programming assignments on topics such as \textbf{superdense coding, quantum teleportation}, \& algorithms such as \textbf{Shor's algorithm \& Grover's algorithm} for 30+ participants
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}INAE CEEEP Teaching Assistant}{Infosys Foundation + IIT Bombay}{June 2025}{Guide: Prof. Vikram Gadre, Electrical Engineering, IIT Bombay}
+\vspace{-2mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Part of a team of four teaching associates conducting \textbf{lectures, tutorials, \& practice sessions} for a faculty training course on Signals \& Systems under the INAE--CEEE programme for tier III/IV AICTE-accredited institutions
+\item Evaluated tests administered to the participating professors \& provided them with \textbf{valuable pedagogical feedback} for conducting a similar course on Signals \& Systems at their own institutions
+\end{itemize}
+
+% ----------------------------------------------------------
+\vspace{-6mm}
+\section*{\color{blue}Technical Skills\xfilll[0pt]{0.5pt}}
+\vspace{-9pt}
+\begin{center}
+\begin{tabular}{|p{3cm}|p{13cm}|}
+\hline
+\textbf{Libraries} & numpy, pandas, yfinance, PyWavelets, PyRTCM, OpenCV, Qiskit, Pennylane, PyTorch, TKinter \\
+\hline
+\textbf{Software}         & ROS2, Gazebo, Quartus, Arduino IDE, git, \LaTeX, Fusion 360, Fractory, LaserCAD, Icarus Verilog, Magic, Silvaco TCAD \\
+\hline
+\textbf{Languages}         & Python, C++, C, Verilog, VHDL, Assembly language\\
+\hline
+\end{tabular}
+\end{center}
+
+%----------------------------------------------------------
+\vspace{-8mm}
+\section*{\color{blue}Key Courses\xfilll[0pt]{0.5pt}}
+\vspace{-5mm}
+\subsection{\color{forest}Markov Chains \& Queuing Systems}{Prof. Prasanna Chaporkar, IIT Bombay}{Jan-May 2025}{\textit{Received an AA grade, awarded to only 7 out of 100+ students}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Reviewed foundational probability concepts, including \textbf{the law of large numbers \& the Central Limit Theorem}
+\item Studied \textbf{renewal \& Poisson processes, including Wald's \& Blackwell's theorems} for stochastic processes
+\item \textbf{Analyzed discrete \& continuous-time Markov chains} including birth-death processes
+\item Applied queueing theory fundamentals -- \textbf{Little's theorem} and Markovian queue models -- to real-world systems
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Systems for Machine Learning}{Prof. Mythili Vutukuru, IIT Bombay}{Jan-Apr 2026}{}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Studied hardware-aware ML optimizations, covering GPU architecture, ML programming frameworks, distributed training using parallelism, and LLM inference serving
+\item Studied research papers on LLM inference systems: \textbf{PagedAttention/vLLM} (paged KV-cache memory management), \textbf{Sarathi-Serve} (chunked prefill for throughput--latency tradeoffs), \textbf{Bullet}, and \textbf{PAT}
+\item Completed graded lab tests and 4 take-home programming assignments implementing KV-cache management in PyTorch and hand-written CUDA kernels for matrix multiplication, MLP layers, and \textbf{Flash Attention}
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Advanced Quantum Information and Computation}{Prof. Sai V, IIT Bombay}{Jan-Apr 2026}{}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Studied the quantum circuit model and universal gate sets, culminating in the \textbf{Solovay--Kitaev theorem} for efficient approximation of arbitrary unitaries using a fixed discrete gate set
+\item Studied \textbf{quantum error-correcting codes}, including the \textbf{toric code} and the \textbf{surface code}, for fault-tolerant quantum computation
+\end{itemize}
+\vspace{-2mm}
+
+\subsection{\color{forest}Core \& Extra Courses}{IIT Bombay}{Aug 2023-Ongoing}{\textit{}}
+\renewcommand{\arraystretch}{1} % Tighter row spacing
+
+\begin{tabularx}{\textwidth}{|p{3.2cm}|X|}
+\hline
+\textbf{Computer Science} & Computer Programming \& Utilization, Introduction to Cryptography, Data Structures \& Algorithms, Operating Systems, Systems for Machine Learning, Computer Networks \\
+\hline
+\textbf{Mathematics} & Linear Algebra \& Differential Equations, Calculus, Probability \& Random Processes, Markov Chains \& Queuing Systems, Online Learning and Optimisation \\
+\hline
+\textbf{Electrical} & Introduction to Electrical Engineering, Power Engineering 1, Power Engineering 2, Power Engineering Lab, Signal Processing, Communication Systems, Communications Lab, Analog Circuits, Analog Circuits Lab, Electronic Devices \& Circuits, Electronic Devices Lab, Control Systems, Control Systems Lab, Digital Systems, Digital Circuits Lab, Microprocessors, Microprocessors Lab, Introduction to DS \& ML, Electromagnetic Waves, Compound Semiconductor Material and Devices, VLSI Design, Processor Design \\
+\hline
+\textbf{Physics} & Introduction to Classical \& Quantum Physics, Quantum Information \& Computing, Advanced Quantum Information \& Computation \\
+\hline
+\textbf{Miscellaneous} & Economics, Design Thinking \& Innovation, Introduction to Management, Makerspace, Technical Communication \\
+\hline
+\end{tabularx}
+\vspace{-5mm}
+
+% ----------------------------------------------------------
+\section*{\color{blue}Extracurricular Activities\xfilll[0pt]{0.5pt}}
+\vspace{-13pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Secured \textbf{All India Rank 125} in IMC Trading's Prosperity 3 for \textbf{algorithmic and manual trading}\hfill{\sl\small(2025)}
+    \item Selected for a year-long training in \textbf{Chess} with the \textbf{National Sports Organisation}\hfill{\sl\small(2023-2024)}
+    \item Received the \textbf{Silver Medal} for the Dr. Homi Bhabha Examination \& the Maharashtra State Scholarship\hfill{\sl\small(2017, 2019)}
+    \item Represented school at the \textbf{Youth Parliament} during the International Adolescent Summit, Delhi\hfill{\sl\small(2019)}
+    \item Participated in several MUNs, quizzes \& debate competitions during secondary school\hfill{\sl\small(2019-2021)}
+    \item Designed \& graded test papers for 90+ freshmen applicants for the electrical subsystem of the Mars Rover Team, IIT Bombay, \& conducted interviews for shortlisted candidates\hfill{\sl\small(2024)}
+\end{itemize}
+\vspace{-9mm}
+
+% ------------------- END RESUME CONTENT -------------------
+\end{document}

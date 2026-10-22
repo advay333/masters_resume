@@ -1,0 +1,245 @@
+%QUANT
+% ---------- Document class ----------
+\documentclass[10.5pt]{article}
+
+% ---------- Page geometry (do NOT change) ----------
+\usepackage[a4paper,bottom=0.25in,left=0.55in,right=0.55in,top=0in]{geometry}
+
+% ---------- Core font / input ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{palatino}             % Main text font (used consistently throughout)
+
+% ---------- General utilities ----------
+\usepackage{graphicx}
+  \graphicspath{{images/}}
+\usepackage{xcolor}
+\definecolor{forest}{HTML}{0a0a0a} % Dark maroon (name retained for backward compatibility)
+
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{url}
+
+% ---------- Page layout ----------
+\pagestyle{empty}
+\raggedbottom
+\textheight=9.75in
+
+% ---------- Colours ----------
+\definecolor{mygrey}{gray}{0.82}
+
+% ---------- List spacing ----------
+\setlength{\tabcolsep}{0pt}
+\renewcommand\labelitemi{\raisebox{0.4ex}{\tiny$\bullet$}}
+\renewcommand\labelitemii{$\cdot$}
+
+% ---------- Custom commands ----------
+\newcommand{\ressubheading}[3]{%
+  \begin{tabular*}{6.62in}{l @{\extracolsep{\fill}} r}
+    \textsc{\textbf{#1}} & \textsc{\textit{[#2]}} \\
+  \end{tabular*}\vspace{-8pt}}
+\newcommand{\xfilll}[2][1ex]{%
+  \dimen0=#2\advance\dimen0 by #1
+  \leaders\hrule height \dimen0 depth -#1\hfill}
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}
+\renewcommand{\subsection}[4]{%
+  \def\temp{#4}%
+  \vspace{2pt}%
+  {\large
+   {\color{black}\textbf{#1}} \,|\, {\sl #2}\small\hfill{\textit{(#3)}}%
+   \ifx\temp\empty\else\\[0.1em]\fontsize{11}{13.2}\selectfont\sl #4\fi}}
+\newcommand{\rlsubsection}[4]{%
+  \def\temp{#4}%
+  \vspace{2pt}%
+  {\large
+   {\color{black}\textbf{#1}}\,|\,\fontsize{10}{13.2}{\sl #2}\small\hfill{\textit{(#3)}}%
+   \ifx\temp\empty\else\\[0.1em]\fontsize{11}{13.2}\selectfont\sl #4\fi}}
+\newcommand{\skillline}[2]{\noindent\textbf{#1:} #2 \par\vspace{2pt}}
+
+% ==========================================================
+\begin{document}
+\newgeometry{bottom=6.4mm,left=14.11mm,right=14.11mm,top=62.74mm}
+
+
+% ------------------ BEGIN RESUME CONTENT ------------------
+\hspace{-5mm}Completed a \textbf{Minor in Computer Science \& Engineering} with a CPI of 9.2
+\vspace{-4mm}
+
+\section*{\color{blue}Scholastic Achievements\xfilll[0pt]{0.5pt}}
+\vspace{-7pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item \textbf{Received Institute Academic Prize}, awarded to the \textbf{top 20 out of 1,400 students} at IIT Bombay\hfill{\sl\small(2024)}
+    \item Received an \textbf{AP grade} in Introduction to Classical \&  Quantum Physics, awarded to 11 out of 673 students\hfill{\sl\small(2024)}
+    \item Recipient of the \textbf{National Talent Search Exam Scholarship}, awarded to $\sim$2000 students in India\hfill{\sl\small(2021)}
+\end{itemize}
+\vspace{-8mm}
+\section*{\color{blue}Research Publication\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\subsection{\color{forest}Modelling Bandlimited Signals in Self-Dual Differential Equations}
+{\textit{2026 International Conference on Signal Processing \& Communications (SPCOM), IISc Bangalore}}{Jan 2026-Apr 2026}{}
+\vspace{-18pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Established that bandlimitedness of a signal is governed by \textbf{non-analyticity (singularities)} of its Fourier transform at the band edges, for solutions of weakly self-dual ODEs such as the sinc, Bessel, \& prolate spheroidal wave functions
+
+    \item Derived a \textbf{sufficient condition} for inducing bandlimitedness in arbitrary ODEs via a differential operator $(\partial_t^2 + \Omega_0^2)$
+\end{itemize}
+\vspace{-8mm}
+\section*{\color{blue}Internship Experience\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\subsection{\color{forest}SWE Intern, Google India}{Google Cloud}{May 2026-Jul 2026}{}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Built a \textbf{Java}-based automation framework for \textbf{Mixed Integer Programming} defragmentation solver order placement
+\item Engineered a \textbf{persistent orchestrator} that selects \& executes solver orders under \textbf{live datacenter constraints}, \& supports automatic reruns of interrupted executions to improve the reliability of scheduled solver runs
+\item Handled \textbf{concurrency \& race conditions} across a \textbf{multi-threaded} design ensuring thread-safe order execution
+\item Designed a \textbf{database schema} for maintaining detailed records of automation runs for further processing
+\item Participated in \textbf{testing on live production servers} for a fleet of machines across \textbf{200+ Google datacenter clusters}
+\item Collaborated to \textbf{extend the framework} to other solvers, adding drain quota transfer \& \textbf{thread-pool management}
+\end{itemize}
+\vspace{-8mm}
+\section*{\color{blue}Key Projects\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+
+ \subsection{\color{forest}Systems for Machine Learning}{Course Project, Systems for Machine Learning }{Jan 2026-Apr 2026}{\textit{Guide: Prof. Mythili Vutukuru, Dept. of Computer Science \& Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Built \textbf{KV-cache} management for the \textbf{nanoGPT-124M} model in PyTorch achieving a speedup of $\sim$ 5.3 times
+\item Wrote \textbf{CUDA} kernels for \textbf{matrix multiplication} \& a 2-layer \textbf{MLP} using \textbf{tiling} \& streams achieving $\sim$ 2 times speedup
+\item Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \& register-level \textbf{online softmax} with numerical error $\le 10^{-3}$, \& added \textbf{gradient checkpointing} to a 4-layer MLP achieving $\sim$ 9\% reduction in activation memory 
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Exploring Applications of Wavelet Transform in Pairs Trading}{IIT Bombay}{Jan 2025-June 2025}{\textit{Guide: Prof. Sudeep Bapat, SOM, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Analyzed wavelet transform fundamentals like \textbf{MODWT (Maximal Overlap Discrete Wavelet Transform)}
+\item Developed a \textbf{pairs trading strategy} using \textbf{least distance methods} for pair selection \&  \textbf{wavelet filtering} for denoising
+\item Experimented with \textbf{rolling window strategies} \& performed empirical analysis on hyper parameters
+\end{itemize}
+\vspace{-2mm}
+\rlsubsection{\color{forest}Reinforcement Learning}{Course Project, Foundations of Intelligent \& Learning Agents}{Aug 2025-Nov 2025}{\textit{\textit{Guide: Prof. Shivaram Kalyanakrishnan, Dept. of Computer Science \& Engineering}}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Implemented \textbf{multi-armed bandit} algorithms such as \textbf{$\epsilon$-greedy}, \textbf{UCB}, \textbf{KL-UCB}, \& \textbf{Thompson Sampling}
+\item Solved \textbf{Markov Decision Processes (MDPs)} using \textbf{linear programming}, \textbf{value iteration}, \& \textbf{policy iteration}
+\item Studied \textbf{TD($\lambda$)} for prediction, \textbf{Q-Learning} \&  \textbf{SARSA} for control, \& \textbf{policy-search} methods for continuous actions
+\item Implemented MDP strategies for modified blackjack \& the mini-max search algorithm for Microchess environment
+\end{itemize}
+ \vspace{-2mm}
+ \subsection{\color{forest}Centralized Intelligence for a Dynamic Swarm}{Inter IIT Tech Meet 13.0}{Nov 2024-Dec 2024}{\textit{Problem Statement: Kalyani Group Bharat Forge, \textbf{secured third place} among teams from all IITs}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed a multi-agent path-planning system using a hybrid \textbf{CBS (Conflict-Based Search)} \&  \textbf{NMPC (Non-Linear Model Predictive Control)}, achieving conflict-free navigation \&  real-time dynamic obstacle avoidance
+\item Simulated \& validated the system in \textbf{ROS2 Humble} \& \textbf{Gazebo} by integrating perception \& SLAM, demonstrating reliable conflict-free navigation in \textbf{dynamic warehouse scenarios} with unpredictable moving obstacles
+\item Integrated task allocation into a \textbf{LLM-powered chatbot} interface, enabling seamless natural language control
+\end{itemize}
+\newpage
+\newgeometry{bottom=6.4mm,left=14.11mm,right=14.11mm,top=6.4mm}
+\hspace{-5mm}\subsection{\color{forest}LLM Compression for Efficient Inference}{Course Project, Efficient AI}{Aug 2026-Ongoing}{\textit{Guide: Prof. Aditya Desai, Dept. of Computer Science \& Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Compressed \textbf{Qwen-3.5-4B Math} via \textbf{pruning} \& \textbf{quantization} to reduce model size while preserving task accuracy
+\item Analyzed techniques such as projection-based learning, knowledge distillation \& parameter efficient fine-tuning
+\item Presented a seminar on recent KV-cache compression methods (Compactor, DuoAttention, KVzip, Q-Filters)
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Superscalar Processor in VHDL }{Course Project, Processor Design}{Jan 2026-Apr 2026}{\textit{Guide: Prof. Virendra Singh, Dept. of Electrical Engineering}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Built \textbf{multi-cycle \& 6-stage pipelined} IITB-RISC cores with\textbf{ data forwarding, stalls, \& control-hazard resolution}
+\item Co-developed an out-of-order 2-way superscalar processor in VHDL with distributed reservation stations, \textbf{register renaming}, branch prediction, a reorder buffer for in-order commits \& a store buffer for \textbf{load forwarding}
+% \item Contributed to the \textbf{fetch stage}, \textbf{4 execution pipelines} (dual ALU, branch, LSU), the load forwarding logic \&  dynamic branch prediction using a branch target buffer, pattern history table, \&  2-bit saturating counter FSMs
+\item Implemented dynamic branch prediction using a \textbf{branch target buffer}, \textbf{pattern history table} \&  counter FSMs
+% \item Implemented \textbf{split-flag register renaming} with separate zero  \& carry rename domains, \& a \textbf{4-lane common data bus} enabling same-cycle broadcast wakeup across the ALU, branch, \& load/store reservation stations
+% \item Implemented \textbf{split-flag register renaming} with separate zero  \& carry register files, \& a \textbf{4-lane common data bus}
+% \item Verified functional correctness across 23 instruction-level cycle-accurate testbenches spanning arithmetic, branch, load/store-multiple, \& jump-and-link programs, using a \textbf{custom Python assembler} for the IITB-RISC ISA
+\item Verified functional correctness across 23 instruction-level testbenches using a \textbf{custom Python assembler}
+\end{itemize}
+
+\vspace{-9mm}
+% ----------------------------------------------------------
+\section*{\color{blue}Positions of Responsibility\xfilll[0pt]{0.5pt}}
+\vspace{-12pt}
+
+\subsection{\color{forest}Electrical Design Engineer}{Mars Rover Team, IIT Bombay}{Oct 2023-May 2025}{\textit{Guide: Prof. PJ Guruprasad, Department of Aerospace Engineering, IIT Bombay}\\\textit{A team of 40+ students that designs \&  fabricates Mars rover prototypes for international rover competitions}}
+\\
+\textbf{RTK/DGNSS Implementation}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Migrated the rover GPS module from \textbf{ROS} to \textbf{ROS2} for integration with the main software
+    \item Implemented \textbf{RTK/DGNSS} using a second GPS module for the base \&  achieved sub-1cm accuracy
+    \item Designed a map display with Python's \textbf{TKinter} to show rover location \&  heading
+\end{itemize}
+\vspace{-2mm}
+\textbf{PID Control on Robotic Arm}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Implemented \textbf{PID control} for the shoulder \&  elbow joints of a robotic arm using \textbf{ROS2} nodes
+\item Extensively tuned the PID constants along with carefully adjusting the update frequency of the module
+\item Implemented a \textbf{position-holding algorithm} using PID to \textbf{maintain the position of DC motors} when not in use
+\end{itemize}
+\vspace{-2mm} 
+\subsection{\color{forest}Department Academic Mentor}{Electrical Engineering, IIT Bombay}{Jul 2025-Apr 2026}{Part of a 40+ member team helping onboard new sophomores}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Selected from 130+ candidates to guide upcoming sophomores based on a comprehensive interview process
+\item Mentored 10 sophomore students, helping them navigate curriculum planning \& extracurricular decisions
+\end{itemize}
+% ----------------------------------------------------------
+\vspace{-9mm}
+\section*{\color{blue}Technical Skills\xfilll[0pt]{0.5pt}}
+\vspace{-9pt}
+\skillline{Languages \& Frameworks}{Python, C++, C, Java, CUDA, Verilog, VHDL, Assembly}
+\skillline{ML \& Systems}{PyTorch, HuggingFace Transformers, NumPy, Pandas, OpenCV, Qiskit, Pennylane}
+\skillline{Tools}{Matlab, git, \LaTeX, ROS2, Gazebo, Icarus Verilog, Quartus, Magic, Cadence Innovus, Fusion 360}
+
+%----------------------------------------------------------
+\vspace{-7mm}
+\section*{\color{blue}Key Courses\xfilll[0pt]{0.5pt}}
+\vspace{-5mm}
+\subsection{\color{forest}Online Learning \& Optimization}{Prof. Jayakrishnan Nair, IIT Bombay}{Jan 2026-Apr 2026}{}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Analyzed \textbf{stochastic bandit} algorithms (\textbf{UCB}, \textbf{KL-UCB}, \textbf{Thompson Sampling}) \& derived their \textbf{regret bounds}
+\item Derived \textbf{information theoretic lower bounds} for bandit problems using Bretagnolle-Huber inequality
+\item Explored \textbf{fixed budget} \& \textbf{fixed confidence} setting with successive rejects \& action elimination algorithms
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Markov Chains \& Queuing Systems}{Prof. Prasanna Chaporkar, IIT Bombay}{Jan 2025-Apr 2025}{\textit{Received an AA grade, awarded to only 7 out of 100+ students}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Studied \textbf{renewal \& Poisson processes}, including \textbf{Wald's} \& \textbf{Blackwell's theorems}
+\item analyzed \textbf{discrete \& continuous-time Markov chains} including \textbf{birth-and-death processes}
+\item Applied queuing theory fundamentals like \textbf{Little's theorem} \& Markovian queue models to real-world systems
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Information \&  Coding Theory}{Learners Space, IIT Bombay}{Jun 2025-Jul 2025}{\textit{Maths \&  Physics Club, IIT Bombay}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Analyzed core information-theoretic quantities such as \textbf{entropy, AEP, KL divergence \&  mutual information}
+\item Studied channel capacity \&  \textbf{Shannon's coding theorem}, along with \textbf{Huffman encoding} \&  \textbf{Hamming codes}
+\end{itemize}
+\vspace{-1mm}
+\skillline{Mathematics \& Probability}{Probability \& Random Processes, Linear Algebra \& Differential Equations, Calculus}
+\skillline{Systems \& Architecture}{Efficient AI*, Systems for Machine Learning, Advanced Computer Architecture*, Operating Systems, Computer Networks, Processor Design, VLSI Design, Microprocessors}
+\skillline{CS \& ML}{Data Structures \& Algorithms, Introduction to Cryptography, Foundations of Intelligent \& Learning Agents, Introduction to DS \& ML, Optimization in ML*, Game Theory \& Algorithmic Mechanism Design*}
+\textit{* To be completed by Nov 2026}
+\vspace{-7mm}
+
+% ----------------------------------------------------------
+\section*{\color{blue}Extracurricular Activities\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Secured \textbf{All India Rank 125} in IMC Trading's Prosperity 3 for \textbf{algorithmic \& manual trading}\hfill{\sl\small(2025)}
+    \item Selected for a year-long training in \textbf{Chess} with the \textbf{National Sports Organization}\hfill{\sl\small(2023-2024)}
+    \item Received the \textbf{Silver Medal} for the Dr. Homi Bhabha Examination \&  the Maharashtra State Scholarship\hfill{\sl\small(2017, 2019)}
+    \item Represented school at the \textbf{Youth Parliament} during the International Adolescent Summit, Delhi\hfill{\sl\small(2019)}
+\end{itemize}
+\vspace{-9mm}
+
+% ------------------- END RESUME CONTENT -------------------
+\end{document}

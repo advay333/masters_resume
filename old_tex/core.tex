@@ -1,0 +1,244 @@
+%CORE
+% ---------- Document class ----------
+\documentclass[10.5pt]{article}
+
+% ---------- Page geometry (do NOT change) ----------
+\usepackage[a4paper,bottom=0.25in,left=0.55in,right=0.55in,top=0in]{geometry}
+
+% ---------- Core font / input ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{palatino}             % Main text font (used consistently throughout)
+
+% ---------- General utilities ----------
+\usepackage{graphicx}
+  \graphicspath{{images/}}
+\usepackage{xcolor}
+\definecolor{forest}{HTML}{0a0a0a} % Dark maroon (name retained for backward compatibility)
+
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{tabularx}
+\usepackage{url}
+
+% ---------- Page layout ----------
+\pagestyle{empty}
+\raggedbottom
+\textheight=9.75in
+
+% ---------- Colours ----------
+\definecolor{mygrey}{gray}{0.82}
+
+% ---------- List spacing ----------
+\setlength{\tabcolsep}{0pt}
+\renewcommand\labelitemi{\raisebox{0.4ex}{\tiny$\bullet$}}
+\renewcommand\labelitemii{$\cdot$}
+
+% ---------- Custom commands ----------
+\newcommand{\ressubheading}[3]{%
+  \begin{tabular*}{6.62in}{l @{\extracolsep{\fill}} r}
+    \textsc{\textbf{#1}} & \textsc{\textit{[#2]}} \\
+  \end{tabular*}\vspace{-8pt}}
+\newcommand{\xfilll}[2][1ex]{%
+  \dimen0=#2\advance\dimen0 by #1
+  \leaders\hrule height \dimen0 depth -#1\hfill}
+\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}
+\renewcommand{\subsection}[4]{%
+  \def\temp{#4}%
+  \vspace{2pt}%
+  {\large
+   {\color{black}\textbf{#1}} \,|\, {\sl #2}\small\hfill{\textit{(#3)}}%
+   \ifx\temp\empty\else\\[0.1em]\fontsize{11}{13.2}\selectfont\sl #4\fi}}
+% ---------- Skills/Courses line command (replaces tables for ATS safety) ----------
+% Renders as: Label: item, item, item ...  -- plain paragraph text, no tabular env
+\newcommand{\skillline}[2]{\noindent\textbf{#1:} #2 \par\vspace{2pt}}
+% ==========================================================
+\begin{document}
+\newgeometry{bottom=6.4mm,left=14.11mm,right=14.11mm,top=53.09mm}
+
+% ------------------ BEGIN RESUME CONTENT ------------------
+\hspace{-5mm}Completed a \textbf{Minor in Computer Science \& Engineering} with a CPI of 9.2
+\vspace{-4mm}
+
+\section*{\color{blue}Scholastic Achievements\xfilll[0pt]{0.5pt}}
+\vspace{-7pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item \textbf{Received Institute Academic Prize}, awarded to the \textbf{top 20 out of 1,400 students} at IIT Bombay\hfill{\sl\small(2024)}
+    \item Received an \textbf{AP grade} in Introduction to Classical \&  Quantum Physics, awarded to 11 out of 673 students\hfill{\sl\small(2024)}
+    \item Recipient of the \textbf{National Talent Search Exam Scholarship}, awarded to $\sim$2000 students in India\hfill{\sl\small(2021)}
+\end{itemize}
+\vspace{-8mm}
+
+\section*{\color{blue}Research Publication\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+
+\subsection{\color{forest}Modelling Bandlimited Signals in Self-Dual Differential Equations}
+{\textit{2026 International Conference on Signal Processing \& Communications (SPCOM), IISc Bangalore}}{Jan-Apr 2026}{}
+\vspace{-18pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Established that bandlimitedness of a signal is governed by \textbf{non-analyticity (singularities)} of its Fourier transform at the band edges, for solutions of weakly self-dual ODEs such as the sinc, Bessel, \& prolate spheroidal wave functions
+
+    \item Derived a sufficient condition for inducing bandlimitedness in arbitrary ODEs via a differential operator $(\partial_t^2 + \Omega_0^2)$
+\end{itemize}
+\vspace{-8mm}
+\section*{\color{blue}Internship Experience\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\subsection{\color{forest}SWE Intern, Google India}{Google Cloud}{May 2026-Jul 2026}{}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Built a \textbf{Java}-based automation framework for \textbf{Mixed Integer Programming} defragmentation solver order placement
+\item Engineered a \textbf{persistent orchestrator} that selects \& executes solver orders under \textbf{live datacenter constraints}, \& supports automatic reruns of interrupted executions to improve the reliability of scheduled solver runs
+\item Handled \textbf{concurrency \& race conditions} across a \textbf{multi-threaded} design ensuring thread-safe order execution
+\item Designed a \textbf{database schema} for maintaining detailed records of automation runs for further processing
+\item Participated in \textbf{testing on live production servers} for a fleet of machines across \textbf{200+ Google datacenter clusters}
+\item Collaborated to \textbf{extend the framework} to other solvers, adding drain quota transfer \& \textbf{thread-pool management}
+\end{itemize}
+\vspace{-8mm}
+
+\section*{\color{blue}Key Projects\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\subsection{\color{forest}Superscalar Processor in VHDL }{Course Project, Processor Design}{Jan 2026-Apr 2026}{\textit{Guide: Prof. Virendra Singh, Dept. of Electrical Engineering}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Built \textbf{multi-cycle \& 6-stage pipelined} IITB-RISC cores with\textbf{ data forwarding, stalls, \& control-hazard resolution}
+\item Co-developed an out-of-order 2-way superscalar processor in VHDL with distributed reservation stations, \textbf{register renaming}, branch prediction, a reorder buffer for in-order commits \& a store buffer for \textbf{load forwarding}
+% \item Contributed to the \textbf{fetch stage}, \textbf{4 execution pipelines} (dual ALU, branch, LSU), the load forwarding logic \&  dynamic branch prediction using a branch target buffer, pattern history table, \&  2-bit saturating counter FSMs
+\item Implemented dynamic branch prediction using a \textbf{branch target buffer}, \textbf{pattern history table} \&  counter FSMs
+% \item Implemented \textbf{split-flag register renaming} with separate zero  \& carry rename domains, \& a \textbf{4-lane common data bus} enabling same-cycle broadcast wakeup across the ALU, branch, \& load/store reservation stations
+\item Implemented \textbf{split-flag register renaming} with separate zero  \& carry register files, \& a \textbf{4-lane common data bus}
+% \item Verified functional correctness across 23 instruction-level cycle-accurate testbenches spanning arithmetic, branch, load/store-multiple, \& jump-and-link programs, using a \textbf{custom Python assembler} for the IITB-RISC ISA
+\item Verified functional correctness across 23 instruction-level testbenches using a \textbf{custom Python assembler}
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}Matrix Computation Unit}{Course Project, VLSI Design}{Oct 2025-Nov 2025}{\textit{Guide: Prof. Laxmeesha Somappa, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed a Matrix Computation Unit capable of computing \textbf{inverse, multiplication, addition, \& transpose} on matrices up to 3$\times$3 in size, composed of 8-bit integers, equipped with a \textbf{random access memory} in Verilog
+\item Utilized \textbf{systolic arrays} for faster matrix multiplication using a sequential data entry module \& a controller
+\item Implemented\textbf{ Kogge-Stone adders} \& a\textbf{ Wallace multiplier}, used in the processing elements of the systolic array
+\item Performed \textbf{logic synthesis} \&\textbf{ physical design }using \textbf{Cadence Innovus} \& verified the post-design RTL
+\item Achieved up to $100$ $MHz$ of clock frequency with $4.43$ $ns$ setup slack \& $0.007$ $ns$ hold slack with 0 violations
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}GaN / AlGaN HEMTs \& SLCFETs}{Course Project, Compound Semiconductors}{Oct 2025-Nov 2025}{\textit{Guide: Prof. Apurba Laha, Dept. of Electrical Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Conducted a literature review of existing GaN HEMT structures \& simulated them in Silvaco TCAD
+\item Performed IV characterization of the simulated devices \& verified the obtained curves theoretically
+\item Completed a literature review of Super Lattice Castellated (SLC) FETs \& understood their working
+\end{itemize}
+\vspace{-2mm}
+ \subsection{\color{forest}Systems for Machine Learning}{Course Project, Systems for Machine Learning }{Jan 2026-Apr 2026}{\textit{Guide: Prof. Mythili Vutukuru, Dept. of Computer Science \& Engineering}}
+\vspace{-3pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Built \textbf{KV-cache} management for the \textbf{nanoGPT-124M} model in PyTorch achieving a speedup of $\sim$ 5.3 times
+\item Wrote \textbf{CUDA} kernels for \textbf{matrix multiplication} \& a 2-layer \textbf{MLP} using \textbf{tiling} \& streams achieving $\sim$ 2 times speedup
+\item Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \& register-level \textbf{online softmax} with numerical error $\le 10^{-3}$, \& added \textbf{gradient checkpointing} to a 4-layer MLP achieving $\sim$ 9\% reduction in activation memory 
+\end{itemize}
+\newpage
+\newgeometry{bottom=6.4mm,left=14.11mm,right=14.11mm,top=6.4mm}
+\vspace{-9mm}
+\section*{\color{blue}Other Projects\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\subsection{\color{forest}Layout \& Characterization}{Course Project, VLSI Design}{Aug 2025-Sept 2025}{\textit{Guide: Prof. Laxmeesha Somappa, Dept. of Electrical Engineering}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed layouts using \textbf{Magic \& Sky130A PDK} for DFF, NAND, \& Buffer, \& generated netlists
+\item Performed characterization of power, timing, \& capacitances using NGSPICE for generating LEF \& LIB files
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}MIPS Pipelined Processor in Verilog}{Self Project}{Jun 2025-Jul 2025}{\textit{Reference: Hardware Modeling in Verilog HDL course on NPTEL}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Improved upon the Microprocessors course project with a 5-stage pipelined \textbf{32-bit processor in Verilog}
+\item Implemented a \textbf{word-addressable memory of 1024 4-byte cells}, supporting ALU, branch, \& jump instructions
+\item Added 1-bit flags to prevent two post-branch instructions from changing state, in order to \textbf{mitigate control hazards}
+\item Verified designs via simulation in \textbf{Icarus Verilog \&  GTKWave} \&  implemented programs on it
+\end{itemize}
+\vspace{-2mm}
+\subsection{\color{forest}SPI Communication on FPGA}{Course Project, Digital Circuits Laboratory}{Oct 2024-Nov 2024}{\textit{Guide: Prof. Saurabh Lodha, Dept. of Electrical Engineering}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Designed a \textbf{FPGA-based} signal-regeneration system in VHDL to interface with \textbf{MCP3008 ADC} \&  \textbf{MCP4921 DAC}
+    \item Implemented the SPI protocol on an FPGA board, enabling data transfer among ADC, DAC, \&  LCD display
+    \item Validated sine-wave reconstruction by sampling \&  regenerating analog signals with high resolution
+\end{itemize} 
+\vspace{-2mm}
+\subsection{\color{forest}SPI \& UART on 8051 Microprocessors}{Course Project, Microprocessors Lab}{Apr 2025-May 2025}{\textit{Guide: Prof. Sachin Patkar, Dept. of Electrical Engineering}}
+\vspace{-6pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+\item Designed \textbf{SPI-based communication} between two \textbf{8051 microcontroller} boards using a main-subnode scheme
+\item Built a \textbf{UART interface} for asynchronous serial I/O using \textbf{Tera Term}, enabling real-time input/output interaction
+\item Implemented \textbf{addition \&  MAC operations} using \textbf{Embedded C \& 8051 Assembly} for low-level execution
+\end{itemize}
+\vspace{-9mm}
+% ----------------------------------------------------------
+\section*{\color{blue}Positions of Responsibility\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\subsection{\color{forest}Electrical Design Engineer}{Mars Rover Team, IIT Bombay}{Oct 2023-May 2025}{\textit{Guide: Prof. PJ Guruprasad, Department of Aerospace Engineering, IIT Bombay}\\\textit{A team of 40+ students that designs \&  fabricates Mars rover prototypes for international rover competitions}}
+\\
+\hspace{2mm}\textbf{PCB Design}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Studied ESP32 \&  a multi-channel servo driver to design a \textbf{compact PCB} integrating both
+    \item Created the PCB in \textbf{Fusion 360}, improving debugging ease \&  space optimization
+\end{itemize}
+\vspace{-2mm}
+\textbf{RTK/DGNSS Implementation}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+    \item Migrated the rover GPS module from \textbf{ROS} to \textbf{ROS2} for integration with the main software
+    \item Implemented \textbf{RTK/DGNSS} using a second GPS module for the base \&  achieved sub-1cm accuracy
+    \item Designed a map display with Python's \textbf{TKinter} to show rover location \&  heading
+\end{itemize}
+\vspace{-2mm}
+\textbf{PID Control on Robotic Arm}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Implemented \textbf{PID control} for the shoulder \&  elbow joints of a robotic arm using \textbf{ROS2} nodes
+\item Extensively tuned the PID constants along with carefully adjusting the update frequency of the module
+\item Implemented a \textbf{position-holding algorithm} using PID to \textbf{maintain the position of DC motors} when not in use
+\end{itemize}
+
+\vspace{-2mm}
+\hspace{-5mm}\subsection{\color{forest}Department Academic Mentor}{Electrical Engineering, IIT Bombay}{Jul 2025-Apr 2026}{Part of a 40+ member team helping onboard new sophomores}
+\vspace{-3mm}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=6mm]
+\item Selected from 130+ candidates to guide upcoming sophomores based on a comprehensive interview process
+\item Mentored 10 sophomore students, helping them navigate curriculum planning \& extracurricular decisions
+\end{itemize}
+% ----------------------------------------------------------
+\vspace{-9mm}
+\section*{\color{blue}Technical Skills\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\skillline{Languages \& Frameworks}{Verilog, VHDL, C, C++, Python, Java, Assembly, CUDA, Pytorch}
+\skillline{Software}{Cadence Innovus, Silvaco TCAD, Magic (Sky130A PDK),  Matlab, NGSPICE, Icarus Verilog, Quartus, KiCAD, Fusion 360, Fractory, LaserCAD, ROS2, Gazebo}
+ 
+%----------------------------------------------------------
+\vspace{-7mm}
+\section*{\color{blue}Key Courses\xfilll[0pt]{0.5pt}}
+\vspace{-10pt}
+\skillline{Computer Architecture \& Systems}{Advanced Computer Architecture*, Processor Design, Systems for Machine Learning, Operating Systems, Computer Networks, Microprocessors, Microprocessors Lab}
+\vspace{1mm}
+\skillline{VLSI \& Circuits}{VLSI Design, VLSI Technology*, Digital Systems, Digital Systems Lab, Electronic Devices \& Circuits, Electronic Devices \& Circuits Lab, Compound Semiconductor Material \& Devices}
+\vspace{1mm}
+\skillline{Others}{Signal Processing, Communication Systems, Communications Lab, Control Systems, Electronic Design Lab}
+\textit{* To be completed by Nov 2026}
+\vspace{-5mm}
+% ----------------------------------------------------------
+\section*{\color{blue}Extracurricular Activities\xfilll[0pt]{0.5pt}}
+\vspace{-5pt}
+\begin{itemize}[itemsep=-0.5mm,leftmargin=*]
+    \item Secured \textbf{All India Rank 125} in IMC Trading's Prosperity 3 for \textbf{algorithmic \& manual trading}\hfill{\sl\small(2025)}
+    \item Selected for a year-long training in \textbf{Chess} with the \textbf{National Sports Organization}\hfill{\sl\small(2023-2024)}
+    \item Received the \textbf{Silver Medal} for the Dr. Homi Bhabha Examination \&  the Maharashtra State Scholarship\hfill{\sl\small(2017, 2019)}
+    \item Represented school at the \textbf{Youth Parliament} during the International Adolescent Summit, Delhi\hfill{\sl\small(2019)}
+\end{itemize}
+\vspace{-9mm}
+
+% ------------------- END RESUME CONTENT -------------------
+\end{document}
