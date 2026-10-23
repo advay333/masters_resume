@@ -20,6 +20,7 @@
 \usepackage{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}
+\usepackage{needspace}  % keeps an entry's heading on the same page as its first lines
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{fancyhdr}
@@ -38,6 +39,7 @@
 \newtoggle{fullcv}    % C: full academic CV (ETH/EPFL, website)
 \newtoggle{ms}        % A-MS: research MS flavour (coursework block)
 \newtoggle{phd}       % A-PhD: PhD flavour (talks block)
+\newtoggle{coldmail}  % CM: 2-page resume for cold-mailing faculty
 \newtoggle{final}     % set in config.tex
 \newtoggle{showfuture}% set in config.tex
 
@@ -45,6 +47,7 @@
 \ifdefstring{\variant}{cv}{\toggletrue{fullcv}}{}
 \ifdefstring{\variant}{ms}{\toggletrue{ms}}{}
 \ifdefstring{\variant}{phd}{\toggletrue{phd}}{}
+\ifdefstring{\variant}{coldmail}{\toggletrue{coldmail}}{}
 
 \input{config}
 
@@ -61,6 +64,8 @@
 \newcommand{\notC}[1]{\iftoggle{fullcv}{}{#1}}         % everything except full CV
 \newcommand{\onlyMS}[1]{\iftoggle{ms}{#1}{}}           % A-MS only
 \newcommand{\onlyPhD}[1]{\iftoggle{phd}{#1}{}}         % A-PhD only
+\newcommand{\onlyCM}[1]{\iftoggle{coldmail}{#1}{}}     % cold-mail only
+\newcommand{\notCM}[1]{\iftoggle{coldmail}{}{#1}}      % everything except cold-mail
 \newcommand{\pick}[2]{\iftoggle{onepage}{#1}{#2}}      % {short for B}{long for A and C}
 \newcommand{\future}[1]{\iftoggle{showfuture}{#1}{}}   % entries not yet ready
 
@@ -72,7 +77,7 @@
 
 % ---------- Section headings ----------
 % Bold sans title with a full-width rule underneath
-\titleformat{\section}{\sffamily\bfseries\large\color{accent}}{}{0em}{}[\vspace{1pt}{\color{rule}\titlerule[0.7pt]}]
+\titleformat{\section}{\needspace{6\baselineskip}\sffamily\bfseries\large\color{accent}}{}{0em}{}[\vspace{1pt}{\color{rule}\titlerule[0.7pt]}]
 \titlespacing*{\section}{0pt}{8pt}{3pt}
 
 % ---------- Lists ----------
@@ -82,7 +87,7 @@
 % ---------- Entry macros ----------
 % \entry{Title}{Organisation / context}{Dates}{Second line (guide etc.; may be empty)}
 \newcommand{\entry}[4]{%
-  \par\addvspace{4pt}\noindent
+  \par\addvspace{4pt}\needspace{4\baselineskip}\noindent
   {\sffamily\bfseries #1}\ifstrempty{#2}{}{\enspace{\color{muted}|}\enspace\textit{#2}}%
   \hfill{\sffamily\small\color{accent}#3}\par
   \ifstrempty{#4}{}{\noindent{\small\itshape\color{muted}#4}\par}\vspace{1pt}}

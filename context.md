@@ -9,9 +9,10 @@ One LaTeX source, four outputs. All content lives in `sections/*.tex`; `body.tex
 | `resume_phd.tex` | A-PhD (adds Seminars) | exactly 2 |
 | `resume_ms.tex` | A-MS (adds course grades via `\gr{}`) | exactly 2 |
 | `resume_onepage.tex` | B condensed | exactly 1 |
+| `resume_coldmail.tex` | CM cold-mail (curated projects + Seminars + swarm/RL Other Projects) | exactly 2 |
 | `cv_full.tex` | C full CV (school history, Other Projects, Activities) | ≤ 4 |
 
-Variant macros: `\notB{}`, `\onlyB{}`, `\onlyC{}`, `\notC{}`, `\onlyMS{}`, `\onlyPhD{}`, `\pick{short-for-B}{long}`, `\future{}`.
+Variant macros: `\notB{}`, `\onlyB{}`, `\onlyC{}`, `\notC{}`, `\onlyMS{}`, `\onlyPhD{}`, `\onlyCM{}`, `\notCM{}`, `\pick{short-for-B}{long}`, `\future{}`.
 Never use `\onlyC{...}` (or similar) as the 4th argument of `\entry` — it makes a blank guide line in other
 variants; wrap the whole `\entry` in `\notC{}`/`\onlyC{}` instead.
 

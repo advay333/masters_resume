@@ -17,6 +17,7 @@ $limits = [ordered]@{
     'resume_phd'     = @(2)
     'resume_ms'      = @(2)
     'resume_onepage' = @(1)
+    'resume_coldmail' = @(2)
     'cv_full'        = @(1, 2, 3, 4)
 }
 

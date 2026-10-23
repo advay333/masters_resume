@@ -8,6 +8,7 @@ so dates, numbers and titles can never drift between versions.
 | `resume_phd.tex`     | A-PhD research resume                    | 2     | US/Asia PhD applications |
 | `resume_ms.tex`      | A-MS research resume (+ course grades, no seminars) | 2 | Research MS (Berkeley, Stanford, CMU, GT, NUS) |
 | `resume_onepage.tex` | B condensed resume                       | 1     | Hard 1-page caps, faculty cold emails |
+| `resume_coldmail.tex` | Cold-mail resume (curated projects, small Other Projects block) | 2 | Emailing faculty |
 | `cv_full.tex`        | C full academic CV                       | 3–4   | ETH / EPFL (continuous history from school), website |
 
 ## Overleaf
