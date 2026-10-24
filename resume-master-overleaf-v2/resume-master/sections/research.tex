@@ -3,16 +3,7 @@
 % \pick{short (one-page)}{long (A and C)};  \notB{...} drops a bullet from the one-page.
 \section{Research and Selected Projects}
 
-% ------------------------------------------------------------------
-\notCM{%
-\entry{Prefetching for Graph-Based Vector Search}{Course Project, Advanced Computer Architecture}{Oct -- Nov 2026}%
-      {Guide: Prof.\ Biswabandan Panda, Dept.\ of Computer Science \& Engineering}
-\begin{itemize}
-  \item Studied the memory access patterns of \textbf{HNSW} graph search in \textbf{hnswlib}, where irregular
-        neighbour-list traversals limit conventional stride \& stream prefetchers
-  \item Designing a graph-aware \textbf{hardware prefetcher} in \textbf{ChampSim}
-\end{itemize}
-}
+
 
 % ------------------------------------------------------------------
 \entry{Superscalar Processor in VHDL}{Course Project, Processor Design}{Jan -- Apr 2026}%
@@ -39,11 +30,10 @@
       {Guide: Prof.\ Aditya Desai, Dept.\ of Computer Science \& Engineering}
 \begin{itemize}
   \item Compressed \textbf{Qwen-3.5-4B Math} via \textbf{pruning} \& \textbf{quantization} to reduce model size while
-        preserving accuracy
-  \onlyC{\item Analyzed techniques such as projection-based learning, knowledge distillation \& parameter efficient
-        fine-tuning}
-  \notB{\item Presented a seminar on recent KV-cache compression methods (Compactor, DuoAttention, KVzip, Q-Filters)}
-  \item \TODO{Result: size reached \& accuracy retained at each target}
+        preserving accuracy in maths
+  \item Achieved near baseline accuracy at 40\% compression using GPTQ and AWQ with calibration on AIME and Math500
+  \item Experimented with sensetivity sweeping and vocabulary pruning to get 88\% baseline accuracy at 20\% compression
+  \notB{\item Presented a seminar on sparse attention in DeepSeek V2,V3 and V4 and analysed its impact on prefill and decode}
 \end{itemize}
 
 % ------------------------------------------------------------------
@@ -83,7 +73,14 @@
   \onlyC{\item Achieved up to 100\,MHz of clock frequency with 4.43\,ns setup slack \& 0.007\,ns hold slack with 0
         violations}
 \end{itemize}
-
+% ------------------------------------------------------------------
+\entry{Prefetching for Graph-Based Vector Search}{Course Project, Advanced Computer Architecture}{Oct 2026-- Ongoing}%
+      {Guide: Prof.\ Biswabandan Panda, Dept.\ of Computer Science \& Engineering}
+\begin{itemize}
+  \item Studied the memory access patterns of \textbf{HNSW} graph search in \textbf{hnswlib}, where irregular
+        neighbour-list traversals limit conventional stride \& stream prefetchers
+  \item Profiling prefetchers like Berti-Pythia and IMP in Champsim for analysing gaps and optimizing for graph vector search
+\end{itemize}
 % ------------------------------------------------------------------
 \notB{\notCM{%
 \entry{Learning Multi-Hop Table Reasoning through RL}{Course Project, Optimization in ML}{Aug 2026 -- Ongoing}%
@@ -97,7 +94,7 @@
 }}
 
 % ------------------------------------------------------------------
-\notB{%
+\notB{\notCM{
 \entry{Simulation of Coulomb Blockade}{IIT Bombay}{Jan -- Apr 2026}%
       {Guide: Prof.\ Bhaskaran Muralidharan, QuICST, Dept.\ of Electrical Engineering}
 \begin{itemize}
@@ -108,7 +105,12 @@
         incorporating Coulomb interaction \& magnetic field effects, \& plotted the Coulomb diamonds}
   \onlyC{\item Verified the Coulomb blockade behavior by varying experimental conditions \& presented the simulation
         results}
+  \onlyCM{\item \textbf{Simulated electron transport} in Si, Ge \& GaAs quantum dots using rate \& master equations,
+        incorporating Coulomb interaction \& magnetic field effects, \& plotted the Coulomb diamonds}
+  \onlyCM{\item Verified the Coulomb blockade behavior by varying experimental conditions \& presented the simulation
+        results}
 \end{itemize}
+}
 }
 
 % ------------------------------------------------------------------
