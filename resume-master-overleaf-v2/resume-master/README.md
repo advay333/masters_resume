@@ -1,6 +1,6 @@
 # Grad-application resume / CV — master source
 
-One source, four outputs. Every fact lives in exactly one place (`sections/*.tex`),
+One source, five outputs. Every fact lives in exactly one place (`sections/*.tex`),
 so dates, numbers and titles can never drift between versions.
 
 | Main file            | Output                                   | Pages | Use for |
@@ -14,21 +14,23 @@ so dates, numbers and titles can never drift between versions.
 ## Overleaf
 1. New Project → Upload Project → upload the zip.
 2. Menu → **Main document** → pick the variant you want (compiler: pdfLaTeX, the default).
-3. Switch the main document to compile a different variant; all four share the same content.
+3. Switch the main document to compile a different variant; all five share the same content.
 
 ## Local build (MiKTeX + latexmk)
 From this folder in PowerShell:
 
-    .\build.ps1          # builds all four into build/ and checks page counts
+    .\build.ps1          # builds all five into build/ and checks page counts
     .\build.ps1 -Clean   # same, from scratch
 
-Or just `latexmk` (uses `.latexmkrc`: pdfLaTeX, output in `build/`, all four main files).
+Or just `latexmk` (uses `.latexmkrc`: pdfLaTeX, output in `build/`, all five main files).
 latexmk needs Perl; `build.ps1` uses the one bundled with Git for Windows if none is on PATH
 (plain `latexmk` works from Git Bash for the same reason).
 
 ## Where to edit
 - **Contact info, links, global switches:** `config.tex` (empty fields are omitted automatically).
-- **Content:** `sections/*.tex`. Section order per variant: `body.tex`.
+- **Project text:** `sections/projects_catalog.tex` (each project is defined once as a `\proj...` macro).
+- **Project order / selection per variant:** `sections/research.tex` and `sections/other_projects.tex`.
+- **Other content:** `sections/*.tex`. Section order per variant: `body.tex`.
 - **Layout / macros:** `preamble.tex`.
 
 ### Variant helpers (use inside any section file)
@@ -38,6 +40,7 @@ latexmk needs Perl; `build.ps1` uses the one bundled with Git for Windows if non
 | `\onlyB{...}` | 1-page only |
 | `\onlyC{...}` / `\notC{...}` | full CV only / everything except full CV |
 | `\onlyMS{...}`, `\onlyPhD{...}` | A-MS only, A-PhD only |
+| `\onlyCM{...}` / `\notCM{...}` | cold-mail only / everything except cold-mail |
 | `\pick{short}{long}` | short in the 1-page, long elsewhere |
 | `\future{...}` | only when `showfuture` is true (grokking/AGOP, compact-support ODEs) |
 

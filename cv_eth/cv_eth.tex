@@ -1,0 +1,366 @@
+% =====================================================================
+%  cv_eth.tex  --  Standalone Chronological Academic CV for ETH Zurich
+%  Styled after the European / DACH academic CV format (CV_Arian_Henning)
+%  Compiler: pdfLaTeX (Overleaf or local MiKTeX)
+% =====================================================================
+\documentclass[10.5pt,a4paper]{article}
+
+% ---------- Packages ----------
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext,newtxmath}        % Classic Times-style serif (matches European academic CV)
+\usepackage[final]{microtype}
+\usepackage[a4paper,left=0.72in,right=0.72in,top=0.62in,bottom=0.68in,footskip=0.32in]{geometry}
+\usepackage{etoolbox}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{needspace}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hyphens]{url}
+\usepackage{hyperref}
+
+% ---------- Colors ----------
+\definecolor{ink}{HTML}{111111}
+\definecolor{linkblue}{HTML}{0B3D91}
+\definecolor{todo}{HTML}{B00000}
+
+\hypersetup{
+  colorlinks=true,
+  urlcolor=linkblue,
+  linkcolor=linkblue,
+  pdfauthor={Advay Bapat},
+  pdftitle={Advay Bapat -- Curriculum Vitae}
+}
+
+% ---------- Draft / Final toggle ----------
+% Set to true before final submission to fail on any remaining \TODO{...}
+\newtoggle{final}
+\settoggle{final}{false}
+
+\newcommand{\TODO}[1]{%
+  \iftoggle{final}%
+    {\PackageError{cv_eth}{Unresolved TODO: #1}{Fill or remove this placeholder before final submission.}}%
+    {\textcolor{todo}{\textbf{[TODO:~#1]}}}}
+
+% ---------- Layout & Typography ----------
+\setlength{\parindent}{0pt}
+\raggedbottom
+\AtBeginDocument{\fontsize{10}{12.2}\selectfont\color{ink}}
+
+% Footer on all pages
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\small\color{black!65}Advay Bapat\enspace|\enspace\thepage/\pageref*{LastPage}}
+
+% Bullet list style inside right column
+\newlist{cvitems}{itemize}{1}
+\setlist[cvitems]{
+  label={\small$\bullet$},
+  leftmargin=1.05em,
+  itemsep=1pt,
+  parsep=0pt,
+  topsep=2pt,
+  partopsep=0pt
+}
+
+% ---------- Section Heading: Bold Small-Caps + inline rule ----------
+\newcommand{\cvsection}[1]{%
+  \par\addvspace{10pt}%
+  \needspace{5\baselineskip}%
+  \noindent{\large\bfseries\scshape #1}\hspace{0.5em}\leaders\hbox{\rule[0.3ex]{0.1pt}{0.55pt}}\hfill\mbox{}%
+  \par\nopagebreak\vspace{4pt}%
+}
+
+% ---------- Two-column entry macros (Date left 21%, Content right 77%) ----------
+% \cventry{Date}{Bold Title}{Optional Context / Guide lines}{Body (bullets or prose)}
+\newcommand{\cventry}[4]{%
+  \par\addvspace{5pt}%
+  \noindent\begin{minipage}[t]{0.21\linewidth}\raggedright #1\end{minipage}\hfill%
+  \begin{minipage}[t]{0.77\linewidth}%
+    {\bfseries #2}%
+    \ifstrempty{#3}{}{\par{\itshape #3}}%
+    \ifstrempty{#4}{}{\par #4}%
+  \end{minipage}\par%
+}
+
+% \cvrow{Left label/date}{Right text} -- compact single/multi-line row (awards, skills, coursework)
+\newcommand{\cvrow}[2]{%
+  \par\addvspace{2.5pt}%
+  \noindent\begin{minipage}[t]{0.21\linewidth}\raggedright #1\end{minipage}\hfill%
+  \begin{minipage}[t]{0.77\linewidth}#2\end{minipage}\par%
+}
+
+% =====================================================================
+\begin{document}
+
+% -------------------- Header (Centered, European Academic Style) --------------------
+\begin{center}
+  {\LARGE\bfseries Advay Bapat}\\[4pt]
+  Department of Electrical Engineering, Indian Institute of Technology Bombay\\
+  Powai, Mumbai 400076, India\\[2pt]
+  \href{mailto:advaybapat333@gmail.com}{advaybapat333@gmail.com} $\diamond$
+  \href{https://github.com/advay333}{github.com/advay333} $\diamond$
+  \href{https://www.linkedin.com/in/advay-bapat-50b015288}{linkedin.com/in/advay-bapat}\\[2pt]
+  born \TODO{Year} in \TODO{City} $\diamond$ Citizenship: Indian
+\end{center}
+\vspace{-4pt}
+
+% -------------------- Education --------------------
+\cvsection{Education}
+
+\cventry{Jul 2023 -- Present\\(exp.\ May 2027)}%
+  {Indian Institute of Technology Bombay}%
+  {B.Tech in Electrical Engineering (Minor in Computer Science \& Engineering)}%
+  {CPI: \textbf{9.71 / 10} \quad|\quad Minor CPI: \textbf{9.20 / 10} \quad|\quad Mumbai, India}
+
+\cventry{Jun 2021 -- Jun 2023}%
+  {Pace Junior Science College}%
+  {Higher Secondary Certificate (Class XII), Science (Maharashtra State Board)}%
+  {Grade: \textbf{92.5\%} \quad|\quad Mumbai, India}
+
+\cventry{Apr 2019 -- May 2021}%
+  {Nalanda Public School}%
+  {Secondary School Certificate (Class X), Central Board of Secondary Education (CBSE)}%
+  {Grade: \textbf{98.4\%} \quad|\quad Mumbai, India}
+
+% -------------------- Publications --------------------
+\cvsection{Publications}
+
+\cventry{2026}%
+  {Modelling Bandlimited Signals in Self-Dual Differential Equations}%
+  {A.~Bharadwaj, A.~Kumar, S.~Sivakumar, \textbf{A.~Bapat}, V.~Gadre, et al.}%
+  {In \textit{International Conference on Signal Processing and Communications (SPCOM)}, IISc Bangalore, 2026.
+   \href{https://doi.org/10.1109/SPCOM71105.2026.11623022}{[IEEE~Xplore]}
+   \begin{cvitems}
+     \item Established that bandlimitedness is governed by \textbf{non-analyticity (singularities)} of the Fourier
+           transform at the band edges for solutions of weakly self-dual ODEs (sinc, Bessel, \& prolate spheroidal
+           wave functions).
+     \item Derived a \textbf{sufficient condition} for inducing bandlimitedness in arbitrary ODEs via the differential
+           operator $(\partial_t^2 + \Omega_0^2)$.
+   \end{cvitems}}
+
+% -------------------- Research & Selected Projects --------------------
+\cvsection{Research \& Selected Projects}
+
+\cventry{Aug 2026 -- Ongoing}%
+  {Studying Grokking in MLPs}%
+  {Bachelor's Technical Project, IIT Bombay \textbar{} Guide: Prof.\ Jayakrishnan Nair, Dept.\ of EE}%
+  {\begin{cvitems}
+     \item Studied \textbf{grokking} (delayed generalization) \& its theoretical mechanisms, including
+           \textbf{weight-norm dynamics (Omnigrok)}, feature learning via the \textbf{average gradient outer product
+           (AGOP)}, \& \textbf{Recursive Feature Machines}.
+     \item Built a \textbf{bit-exact reproducible pipeline} of $\sim$400 MLP runs across modular arithmetic, MNIST, \&
+           teacher--student tasks covering multiple optimizers over a grid of weight decay, initialization scale, \&
+           dataset size.
+     \item Analyzed training trajectories using \textbf{weight norm}, \textbf{activation rank}, \& \textbf{AGOP feature
+           alignment} to identify \textbf{test-data-free stopping signals}.
+   \end{cvitems}}
+
+\cventry{Oct 2026 -- Ongoing}%
+  {Prefetching for Graph-Based Vector Search}%
+  {Course Project, Advanced Computer Architecture \textbar{} Guide: Prof.\ Biswabandan Panda, Dept.\ of CSE}%
+  {\begin{cvitems}
+     \item Studied the memory access patterns of \textbf{HNSW} graph search in \textbf{hnswlib}, where irregular
+           neighbor-list traversals limit conventional stride \& stream prefetchers.
+     \item Profiled prefetchers including Berti, Pythia, \& IMP in ChampSim for analyzing gaps \& optimizing for graph
+           vector search.
+   \end{cvitems}}
+
+\cventry{Aug 2026 -- Ongoing}%
+  {LLM Compression for Efficient Inference}%
+  {Course Project, Efficient AI \textbar{} Guide: Prof.\ Aditya Desai, Dept.\ of CSE}%
+  {\begin{cvitems}
+     \item Compressed \textbf{Qwen-3.5-4B Math} via \textbf{pruning} \& \textbf{quantization} to reduce model size
+           while preserving math accuracy.
+     \item Achieved near-baseline accuracy at 40\% of the model size using GPTQ \& AWQ with calibration on AIME \& HMMT.
+     \item Experimented with sensitivity sweeping \& vocabulary pruning to retain 88\% baseline accuracy at 20\%
+           compression.
+     \item Presented a seminar on sparse attention in DeepSeek V2, V3, \& V4 \& analyzed its impact on prefill \&
+           decode.
+   \end{cvitems}}
+
+\cventry{Jan -- Apr 2026}%
+  {Superscalar Processor in VHDL}%
+  {Course Project, Processor Design \textbar{} Guide: Prof.\ Virendra Singh, Dept.\ of EE}%
+  {\begin{cvitems}
+     \item Built \textbf{multi-cycle \& 6-stage pipelined} IITB-RISC cores with \textbf{data forwarding, stalls, \&
+           control-hazard resolution}.
+     \item Co-developed an out-of-order 2-way superscalar processor with distributed reservation stations,
+           \textbf{register renaming}, branch prediction, a reorder buffer for in-order commits, \& a store buffer for
+           \textbf{load forwarding}.
+     \item Contributed to the \textbf{fetch stage}, \textbf{4 execution pipelines} (dual ALU, branch, LSU), load
+           forwarding logic, \& dynamic branch prediction using a branch target buffer, pattern history table, \& 2-bit
+           saturating counter FSMs.
+     \item Built \textbf{split-flag register renaming} with separate zero \& carry register files \& a \textbf{4-lane
+           common data bus}; verified across 23 instruction-level testbenches using a \textbf{custom Python assembler}.
+   \end{cvitems}}
+
+\cventry{Jan -- Apr 2026}%
+  {Systems for Machine Learning}%
+  {Course Project, Systems for Machine Learning \textbar{} Guide: Prof.\ Mythili Vutukuru, Dept.\ of CSE}%
+  {\begin{cvitems}
+     \item Built \textbf{KV-cache} management for \textbf{nanoGPT-124M} in PyTorch achieving a $\sim$5.3$\times$
+           speedup; wrote \textbf{CUDA} kernels for \textbf{matrix multiplication} \& a 2-layer \textbf{MLP} using
+           \textbf{tiling} \& streams.
+     \item Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \& register-level
+           \textbf{online softmax} (numerical error $\le 10^{-3}$), \& added \textbf{gradient checkpointing} to a
+           4-layer MLP ($\sim$9\% activation memory reduction).
+     \item Analyzed the distributed-training stack (\textbf{data, tensor, pipeline, \& context parallelism},
+           \textbf{ZeRO/FSDP} stages 1--3, \textbf{GPipe / PipeDream} 1F1B, \textbf{NCCL}) \& LLM serving systems
+           (TTFT/TPOT, \textbf{PagedAttention/vLLM}, speculative decoding, \textbf{chunked prefill} (Sarathi-Serve), \&
+           KV-cache compression).
+   \end{cvitems}}
+
+\cventry{Jan -- Apr 2026}%
+  {Simulation of Coulomb Blockade}%
+  {Research Project, QuICST, IIT Bombay \textbar{} Guide: Prof.\ Bhaskaran Muralidharan, Dept.\ of EE}%
+  {\begin{cvitems}
+     \item \textbf{Modelled quantum dot Hamiltonians} incorporating valley degrees of freedom \& spin-orbit coupling to
+           derive energy levels under varying experimental conditions.
+     \item \textbf{Simulated electron transport} in Si, Ge, \& GaAs quantum dots using rate \& master equations with
+           Coulomb interaction \& magnetic field effects, plotting \& verifying Coulomb diamonds.
+   \end{cvitems}}
+
+\cventry{Oct -- Nov 2025}%
+  {Matrix Computation Unit}%
+  {Course Project, VLSI Design \textbar{} Guide: Prof.\ Laxmeesha Somappa, Dept.\ of EE}%
+  {\begin{cvitems}
+     \item Designed a Verilog Matrix Computation Unit for 8-bit integer matrices up to $3\times 3$ (\textbf{inverse,
+           multiplication, addition, \& transpose}) with on-chip RAM, \textbf{systolic arrays}, \textbf{Kogge-Stone
+           adders}, \& a \textbf{Wallace multiplier}.
+     \item Performed \textbf{logic synthesis} \& \textbf{physical design} using \textbf{Cadence Genus \& Innovus} and
+           verified post-design RTL, achieving 100\,MHz clock frequency (4.43\,ns setup slack, 0.007\,ns hold slack, 0
+           violations).
+   \end{cvitems}}
+
+% -------------------- Industry Experience --------------------
+\cvsection{Industry Experience}
+
+\cventry{May -- Jul 2026}%
+  {Software Engineering Intern, Google India}%
+  {Google Cloud \textbar{} Bengaluru, India}%
+  {\begin{cvitems}
+     \item Built a \textbf{Java} automation framework for \textbf{Mixed Integer Programming} defragmentation solver
+           order placement.
+     \item Engineered a \textbf{persistent orchestrator} selecting \& executing solver orders under \textbf{live
+           datacenter constraints} with automatic reruns of interrupted executions.
+     \item Handled \textbf{concurrency \& race conditions} in a \textbf{multi-threaded} design and created a
+           \textbf{database schema} logging automation runs for downstream processing.
+     \item Tested on \textbf{live production servers} across \textbf{200+ datacenter clusters} and extended the
+           framework to additional solvers with drain quota transfer \& \textbf{thread pools}.
+   \end{cvitems}}
+
+% -------------------- Other Projects --------------------
+\cvsection{Other Projects}
+
+\cventry{Jan -- Apr 2026}%
+  {Edge IoT Networks}%
+  {Course Project, Electronic Design Lab \textbar{} Guide: Prof.\ Siddharth Tallur, Dept.\ of EE}%
+  {\begin{cvitems}
+     \item Co-developed a \textbf{task-agnostic IoT framework} offloading computation between 3 physical nodes \& a
+           server via a \textbf{gateway node} based on measured battery levels.
+     \item Designed a \textbf{state-of-charge estimation PCB} ($\sim$5\,mA / $\sim$5\,mV precision) \& implemented an
+           \textbf{Unscented Kalman Filter} on a \textbf{Raspberry Pi Pico W}.
+   \end{cvitems}}
+
+\cventry{Aug -- Nov 2025}%
+  {Reinforcement Learning}%
+  {Course Project, Foundations of Intelligent \& Learning Agents \textbar{} Guide: Prof.\ Shivaram Kalyanakrishnan, Dept.\ of CSE}%
+  {\begin{cvitems}
+     \item Implemented \textbf{multi-armed bandit} algorithms (\textbf{$\epsilon$-greedy}, \textbf{UCB},
+           \textbf{KL-UCB}, \textbf{Thompson Sampling}) and solved \textbf{MDPs} via \textbf{linear programming},
+           \textbf{value iteration}, \& \textbf{policy iteration}.
+   \end{cvitems}}
+
+\cventry{Nov -- Dec 2024}%
+  {Centralized Intelligence for a Dynamic Swarm}%
+  {Inter IIT Tech Meet 13.0 \textbar{} Kalyani Group Bharat Forge (3rd place across all IITs)}%
+  {\begin{cvitems}
+     \item Designed a hybrid \textbf{CBS (Conflict-Based Search)} \& \textbf{NMPC} multi-agent path-planning system for
+           conflict-free navigation \& real-time dynamic obstacle avoidance, validated in \textbf{ROS2 Humble} \&
+           \textbf{Gazebo} with perception \& SLAM.
+   \end{cvitems}}
+
+% -------------------- Teaching & Positions of Responsibility --------------------
+\cvsection{Teaching \& Positions of Responsibility}
+
+\cventry{Jul 2025 -- Apr 2026}%
+  {Department Academic Mentor}%
+  {Department of Electrical Engineering, IIT Bombay}%
+  {\begin{cvitems}
+     \item Selected from 130+ candidates to join a 40+ member mentoring team; mentored 10 sophomores on curriculum
+           planning \& extracurricular decisions.
+   \end{cvitems}}
+
+\cventry{Jun -- Jul 2025}%
+  {Course Instructor, Learners' Space on Quantum Computing}%
+  {Maths \& Physics Club, IIT Bombay}%
+  {\begin{cvitems}
+     \item Conducted a 4-week course on \textbf{quantum algorithms} \& \textbf{Qiskit} for 30+ participants; designed
+           \& graded assignments on \textbf{superdense coding, quantum teleportation, Shor's, \& Grover's algorithms}.
+   \end{cvitems}}
+
+\cventry{Jun 2025}%
+  {INAE CEEEP Teaching Assistant}%
+  {Infosys Foundation + IIT Bombay \textbar{} Guide: Prof.\ Vikram Gadre, Dept.\ of EE}%
+  {\begin{cvitems}
+     \item Part of a 4-member TA team conducting \textbf{lectures, tutorials, \& practice sessions} for a Signals \&
+           Systems faculty-training course for tier III/IV AICTE institutions; evaluated tests \& provided pedagogical
+           feedback.
+   \end{cvitems}}
+
+\cventry{Oct 2023 -- May 2025}%
+  {Electrical Design Engineer, Mars Rover Team}%
+  {IIT Bombay \textbar{} Guide: Prof.\ P.\,J.\ Guruprasad, Dept.\ of Aerospace Engineering}%
+  {\begin{cvitems}
+     \item Migrated rover GPS to \textbf{ROS2}, implemented \textbf{RTK/DGNSS} (sub-1\,cm accuracy) \& a Python
+           \textbf{TKinter} map display; built \textbf{ROS2 PID control} with position-holding for robotic-arm joints.
+     \item Implemented \textbf{ArUco} tag detection (\textbf{OpenCV}), built \textbf{GPS/GNSS}-based servo antenna
+           tracking (\textbf{Raspberry Pi 4B}), designed a compact ESP32 + servo-driver \textbf{PCB} in \textbf{Fusion
+           360}, and graded/interviewed 90+ freshmen applicants (2024).
+   \end{cvitems}}
+
+% -------------------- Scholastic Achievements --------------------
+\cvsection{Scholastic Achievements}
+
+\cvrow{2025}{Received an \textbf{AA grade} in Markov Chains \& Queuing Systems, awarded to only 7 out of 100+ students.}
+\cvrow{2024}{Received \textbf{Institute Academic Prize}, awarded to the \textbf{top 20 out of 1,400 students} at IIT Bombay.}
+\cvrow{2024}{Received an \textbf{AP grade} in Intro.\ to Classical \& Quantum Physics, awarded to 11 out of 673 students.}
+\cvrow{2024}{Secured \textbf{third place} among teams from all IITs at Inter IIT Tech Meet 13.0.}
+\cvrow{2023}{Secured \textbf{All India Rank 404} in JEE Advanced out of 180,000+ candidates.}
+\cvrow{2023}{Scored \textbf{100\% in Physics} \& secured \textbf{All India Rank 730} in JEE Mains among 1.1 million+ candidates.}
+\cvrow{2021}{Recipient of the \textbf{National Talent Search Exam (NTSE) Scholarship}, awarded to $\sim$2,000 students in India.}
+\cvrow{2017, 2019}{Received the \textbf{Silver Medal} in the Dr.\ Homi Bhabha Examination \& the Maharashtra State Scholarship.}
+
+% -------------------- Relevant Coursework --------------------
+\cvsection{Relevant Coursework}
+\vspace{-2pt}{\small\itshape (* in progress, Fall 2026)}\vspace{2pt}
+
+\cvrow{\textbf{Architecture \& Hardware}}{Advanced Computer Architecture*, Processor Design, VLSI Design, VLSI Technology*, Microprocessors, Digital Systems, Microprocessors Lab, Digital Circuits Lab, Electronic Devices \& Circuits, Compound Semiconductor Materials \& Devices.}
+\cvrow{\textbf{Systems \& ML}}{Systems for Machine Learning, Efficient AI*, Operating Systems, Computer Networks, Data Structures \& Algorithms, Optimization in ML*, Foundations of Intelligent \& Learning Agents, Intro.\ to Data Science \& ML.}
+\cvrow{\textbf{Mathematics}}{Online Learning \& Optimization, Markov Chains \& Queuing Systems, Probability \& Random Processes, Linear Algebra \& Differential Equations, Calculus.}
+\cvrow{\textbf{Other EE}}{Signal Processing, Communication Systems, Control Systems, Analog Circuits, Electromagnetic Waves, Electronic Design Lab, Power Engineering I \& II.}
+\cvrow{\textbf{Physics \& Quantum}}{Intro.\ to Classical \& Quantum Physics, Quantum Information \& Computing, Advanced Quantum Information \& Computation.}
+
+% -------------------- Technical Skills --------------------
+\cvsection{Technical Skills}
+
+\cvrow{\textbf{Hardware}}{Verilog, VHDL, ChampSim, Cadence Genus \& Innovus, Magic (Sky130A PDK), NGSPICE, Icarus Verilog, GTKWave, Quartus, Silvaco TCAD, KiCad, Fusion 360.}
+\cvrow{\textbf{Software}}{C++, C, Python, CUDA, Java, PyTorch, Hugging Face Transformers, Git, Linux, ROS2, Gazebo, OpenCV, Qiskit, PennyLane, MATLAB.}
+
+% -------------------- Language Skills --------------------
+\cvsection{Language Skills}
+
+\cvrow{\textbf{English}}{Full professional proficiency (C2); language of instruction throughout schooling and university.}
+\cvrow{\textbf{Hindi}}{Fluent.}
+\cvrow{\textbf{Marathi}}{Native / mother tongue.}
+
+% -------------------- Extracurricular Activities --------------------
+\cvsection{Extracurricular Activities}
+
+\cvrow{2025}{Secured \textbf{All India Rank 125} in IMC Trading's Prosperity 3 for \textbf{algorithmic \& manual trading}.}
+\cvrow{2023 -- 2024}{Selected for year-long training in \textbf{Chess} with the \textbf{National Sports Organisation (NSO)}.}
+\cvrow{2019}{Represented school at the \textbf{Youth Parliament} during the International Adolescent Summit, Delhi.}
+
+\end{document}

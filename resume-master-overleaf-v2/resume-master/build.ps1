@@ -1,4 +1,4 @@
-# Build all four variants and check page counts against the limits in CLAUDE.md.
+# Build all five variants and check page counts against the limits below.
 #   .\build.ps1          build (incremental)
 #   .\build.ps1 -Clean   wipe build/ first
 param([switch]$Clean)

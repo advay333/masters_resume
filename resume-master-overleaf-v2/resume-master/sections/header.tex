@@ -1,7 +1,6 @@
 % ---------------- Header ----------------
 % Left: name, optional tagline, research interests. Right: contact lines with icons
 % (any empty field in config.tex is omitted).
-\thispagestyle{firstpage}
 \newcommand{\contact}[3]{\ifdefempty{#1}{}{#2\enspace{\color{accent}#3}\\[1pt]}}
 \noindent
 \begin{minipage}[b]{0.62\linewidth}
@@ -14,7 +13,7 @@
   \contact{\myphone}{\myphone}{\faPhone}%
   \contact{\mywebsite}{\href{https://\mywebsite}{\mywebsite}}{\faGlobe}%
   \contact{\mygithub}{\href{https://github.com/\mygithub}{github.com/\mygithub}}{\faGithub}%
-  \contact{\mylinkedin}{\href{https://www.linkedin.com/in/\mylinkedin-50b015288}{linkedin.com/in/\mylinkedin}}{\faLinkedin}%
+  \contact{\mylinkedin}{\href{https://www.linkedin.com/in/\mylinkedin}{linkedin.com/in/\ifdefempty{\mylinkedindisplay}{\mylinkedin}{\mylinkedindisplay}}}{\faLinkedin}%
   \contact{\myscholar}{\href{\myscholar}{Google Scholar}}{\faGraduationCap}%
 \end{minipage}\par
 \vspace{4pt}{\color{accent}\rule{\linewidth}{1.6pt}}\par

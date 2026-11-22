@@ -1,126 +1,18 @@
-% ---------------- Other Projects (full CV; cold-mail shows Edge IoT, layout, swarm & RL) ----------------
-\section{Other Projects}
-
-\onlyCM{
-\entry{Layout \& Characterization}{Course Project, VLSI Design}{Aug -- Sep 2025}%
-      {Guide: Prof.\ Laxmeesha Somappa, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Designed layouts using \textbf{Magic \& Sky130A PDK} for DFF, NAND, \& Buffer, \& generated netlists
-  \item Performed characterization of power, timing, \& capacitances using NGSPICE for generating LEF \& LIB files
-\end{itemize}
-\entry{Reinforcement Learning}{Course Project, Foundations of Intelligent \& Learning Agents}{Aug -- Nov 2025}%
-      {Guide: Prof.\ Shivaram Kalyanakrishnan, Dept.\ of Computer Science \& Engineering}
-\begin{itemize}
-  \item Implemented \textbf{multi-armed bandit} algorithms such as \textbf{$\epsilon$-greedy}, \textbf{UCB},
-        \textbf{KL-UCB}, \& \textbf{Thompson Sampling}
-  \item Solved \textbf{Markov Decision Processes (MDPs)} using \textbf{linear programming}, \textbf{value iteration}, \&
-        \textbf{policy iteration}
-\end{itemize}
-}
-
-\entry{Edge IoT Networks}{Course Project, Electronic Design Lab}{Jan -- Apr 2026}%
-      {Guide: Prof.\ Siddharth Tallur, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Co-developed a \textbf{task-agnostic IoT framework} that offloads computation between the nodes \& a server
-        based on measured battery levels, deployed across 3 physical nodes \& a \textbf{gateway node} acting as the
-        network router
-  \item Designed a \textbf{state-of-charge estimation PCB} with on-board current \& voltage sensing, achieving
-        $\sim$5mA \& $\sim$5mV measurement precision, \& implemented an \textbf{Unscented Kalman Filter} on a
-        \textbf{Raspberry Pi Pico W} to estimate remaining battery~capacity
-\end{itemize}
-
-\notCM{\entry{Layout \& Characterization}{Course Project, VLSI Design}{Aug -- Sep 2025}%
-      {Guide: Prof.\ Laxmeesha Somappa, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Designed layouts using \textbf{Magic \& Sky130A PDK} for DFF, NAND, \& Buffer, \& generated netlists
-  \item Performed characterization of power, timing, \& capacitances using NGSPICE for generating LEF \& LIB files
-\end{itemize}
-}
-
-\notCM{%
-\entry{MIPS Pipelined Processor in Verilog}{Self Project}{Jun -- Jul 2025}%
-      {Reference: Hardware Modeling in Verilog HDL course on NPTEL}
-\begin{itemize}
-  \item Improved upon the Microprocessors course project with a 5-stage pipelined \textbf{32-bit processor in
-        Verilog}, with a \textbf{word-addressable memory of 1024 4-byte cells}
-  \item Added 1-bit flags to prevent two post-branch instructions from changing state, in order to \textbf{mitigate
-        control hazards}
-\end{itemize}
-
-\entry{MIPS Architecture Pipelined Processor}{Course Project, Microprocessors}{Apr -- May 2025}%
-      {Guide: Prof.\ V.\ Raj Babu, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Implemented a structural model of a 16-bit, 5-stage pipelined CPU with ALU \& JUMP instructions in VHDL
-\end{itemize}
-
-\entry{SPI \& UART on 8051 Microprocessors}{Course Project, Microprocessors Lab}{Apr -- May 2025}%
-      {Guide: Prof.\ Sachin Patkar, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Designed \textbf{SPI-based communication} between two \textbf{8051 microcontroller} boards using a
-        main-subnode scheme, \& built a \textbf{UART interface} for asynchronous serial I/O using \textbf{Tera Term}
-\end{itemize}
-
-\entry{Multicycle RISC Processor}{Course Project, Digital Systems}{Nov 2024}%
-      {Guide: Prof.\ Virendra Singh, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Implemented a \textbf{16-bit multicycle RISC processor in VHDL} with 8 general purpose registers \& a
-        byte-addressable memory of 256 bytes, \textbf{supporting instructions including ALU-type, branches \& jumps}
-\end{itemize}
-
-\entry{SPI Communication on FPGA}{Course Project, Digital Circuits Laboratory}{Oct -- Nov 2024}%
-      {Guide: Prof.\ Saurabh Lodha, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Designed a \textbf{FPGA-based} signal-regeneration system in VHDL to interface with \textbf{MCP3008 ADC} \&
-        \textbf{MCP4921 DAC}, implementing the SPI protocol for data transfer among ADC, DAC, \& LCD display
-\end{itemize}
-
-\entry{GaN / AlGaN HEMTs \& SLCFETs}{Course Project, Compound Semiconductors}{Oct -- Nov 2025}%
-      {Guide: Prof.\ Apurba Laha, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Conducted a literature review of existing GaN HEMT structures \& simulated them in Silvaco TCAD, \& performed
-        IV characterization of the simulated devices
-\end{itemize}
-}
-
-\entry{Centralized Intelligence for a Dynamic Swarm}{Inter IIT Tech Meet 13.0}{Nov -- Dec 2024}%
-      {Problem Statement: Kalyani Group Bharat Forge, secured third place among teams from all IITs}
-\begin{itemize}
-  \item Designed a multi-agent path-planning system using a hybrid \textbf{CBS (Conflict-Based Search)} \&
-        \textbf{NMPC (Non-Linear Model Predictive Control)}, achieving conflict-free navigation \& real-time dynamic
-        obstacle avoidance
-  \item Simulated \& validated the system in \textbf{ROS2 Humble} \& \textbf{Gazebo} by integrating perception \& SLAM,
-        demonstrating reliable conflict-free navigation in \textbf{dynamic warehouse scenarios} with unpredictable
-        moving obstacles
-\end{itemize}
-
-
-
-\notCM{%
-\entry{Reinforcement Learning}{Course Project, Foundations of Intelligent \& Learning Agents}{Aug -- Nov 2025}%
-      {Guide: Prof.\ Shivaram Kalyanakrishnan, Dept.\ of Computer Science \& Engineering}
-\begin{itemize}
-  \item Implemented \textbf{multi-armed bandit} algorithms such as \textbf{$\epsilon$-greedy}, \textbf{UCB},
-        \textbf{KL-UCB}, \& \textbf{Thompson Sampling}
-  \item Solved \textbf{Markov Decision Processes (MDPs)} using \textbf{linear programming}, \textbf{value iteration}, \&
-        \textbf{policy iteration}
-\end{itemize}
-\entry{Exploring Applications of Wavelet Transform in Pairs Trading}{IIT Bombay}{Jan -- Jun 2025}%
-      {Guide: Prof.\ Sudeep Bapat, SOM, IIT Bombay}
-\begin{itemize}
-  \item Developed a \textbf{pairs trading strategy} using \textbf{least distance methods} for pair selection \&
-        \textbf{wavelet filtering} (MODWT) for~denoising
-\end{itemize}
-
-\entry{Morphobot (Drone + Rover)}{Summer Project, Mars Rover Team}{May -- Jul 2024}{}
-\begin{itemize}
-  \item Designed the electrical architecture of the Morphobot in a team of three, studying flight-controller modules
-        such as \textbf{Ardupilot} \& MAVROS
-\end{itemize}
-
-\entry{Self-Study Programmes}{IIT Bombay}{2024 -- 2025}{}
-\begin{itemize}
-  \item Quantum Computing \& Quantum Information (Summer of Science, 2024); Machine Learning in the Quantum Realm
-        (Seasons of Code, 2024); Reinforcement Learning (Summer of Science, 2025); Information \& Coding Theory
-        (Learners Space, 2025); Summer of Quant (2025)
-\end{itemize}
-}
+% ---------------- Other Projects ----------------
+% Included only in cv_full (\onlyC) and resume_coldmail (\onlyCM).
+% Project text lives in sections/projects_catalog.tex.
+\section{Other Projects}%
+%
+% Cold-mail: curated 4-project selection
+\onlyCM{%
+  \projLayout%
+  \projRL%
+  \projEdgeIoT%
+  \projDynamicSwarm%
+}%
+% Full CV: curated substantial projects in reverse-chronological order
+\onlyC{%
+  \projEdgeIoT%
+  \projRL%
+  \projDynamicSwarm%
+}%
