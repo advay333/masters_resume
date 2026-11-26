@@ -1,44 +1,20 @@
 % ---------------- Teaching & Positions of Responsibility ----------------
-\section{Teaching \& Positions of Responsibility}
-
-\notC{\entry{Department Academic Mentor}{Electrical Engineering, IIT Bombay}{Jul 2025 -- Apr 2026}{}}%
-\onlyC{\entry{Department Academic Mentor}{Electrical Engineering, IIT Bombay}{Jul 2025 -- Apr 2026}%
-      {Part of a 40+ member team helping onboard new sophomores}}
-\begin{itemize}
-  \item Selected from 130+ candidates through an interview process to guide upcoming sophomores\notC{;
-        mentored 10}
-  \onlyC{\item Mentored 10 sophomore students, helping them navigate curriculum planning \& extracurricular decisions}
-\end{itemize}
-
-\entry{Learners' Space on Quantum Computing}{Maths \& Physics Club, IIT Bombay}{Jun -- Jul 2025}{}
-\begin{itemize}
-  \item Conducted a 4-week course on \textbf{quantum algorithms} \& their \textbf{Qiskit}
-        implementation for 30+ participants
-  \onlyC{\item Graded \& helped design written \& programming assignments on topics such as \textbf{superdense coding,
-        quantum teleportation}, \& algorithms such as \textbf{Shor's algorithm \& Grover's algorithm}}
-\end{itemize}
-
-\entry{INAE CEEEP Teaching Assistant}{Infosys Foundation + IIT Bombay}{Jun 2025}%
-      {Guide: Prof.\ Vikram Gadre, Dept.\ of Electrical Engineering}
-\begin{itemize}
-  \item Part of a team of four teaching associates conducting \textbf{lectures, tutorials, \& practice sessions} for a
-        faculty training course on Signals \& Systems for tier III/IV AICTE-accredited institutions
-  \onlyC{\item Evaluated tests administered to the participating professors \& provided them with pedagogical feedback
-        for conducting a similar course on Signals \& Systems at their own institutions}
-\end{itemize}
-
+\section{Teaching \& Positions of Responsibility}%
+%
+\newcommand{\teachMRT}{%
 \entry{Electrical Design Engineer}{Mars Rover Team, IIT Bombay}{Oct 2023 -- May 2025}%
-      {Guide: Prof.\ P.\,J.\ Guruprasad, Dept.\ of Aerospace Engineering\onlyC{; a team of 40+ students that designs \&
-       fabricates Mars rover prototypes for international rover~competitions}}
+      {Guide: Prof.\ P.\,J.\ Guruprasad, Dept.\ of Aerospace Engineering}
+\onlyCMS{\vspace{-1pt}{\fontsize{9.8}{11.8}\selectfont\itshape\color{ink!85}A team of 40+ students that designs \& fabricates Mars rover prototypes for international rover competitions.\par}}
 \begin{itemize}
-  \notC{\item Implemented \textbf{RTK/DGNSS} using a second GPS module for the base \& achieved sub-1cm accuracy, \&
+  \notCMS{\item Implemented \textbf{RTK/DGNSS} using a second GPS module for the base \& achieved sub-1cm accuracy, \&
         \textbf{PID control} for the shoulder \& elbow joints of a robotic arm using \textbf{ROS2} nodes}
-  \onlyC{%
+  \onlyCMS{%
   \item \textit{RTK/DGNSS:} Migrated the rover GPS module from \textbf{ROS} to \textbf{ROS2}; implemented
         \textbf{RTK/DGNSS} using a second GPS module for the base \& achieved sub-1cm accuracy; designed a map display
         with Python's \textbf{TKinter} to show rover location \& heading
-  \item \textit{Robotic arm:} Implemented \textbf{PID control} for the shoulder \& elbow joints using \textbf{ROS2}
-        nodes, with a \textbf{position-holding algorithm} to maintain the position of DC motors when not in use
+  \item \textit{Robotic arm:} Implemented \textbf{PID control} for the shoulder, elbow \& wrist joints using \textbf{ROS2}
+        nodes, with a \textbf{position-holding algorithm} to maintain the position of DC motors when not in use}
+  \onlyC{%
   \item \textit{ROS2 \& perception:} Used custom ROS2 messages to implement \textbf{ArUco} tag detection via
         \textbf{OpenCV}; built \textbf{GPS/GNSS}-based servo control for automated antenna tracking using
         \textbf{Raspberry Pi 4B}
@@ -46,4 +22,48 @@
         both in \textbf{Fusion 360}
   \item Designed \& graded test papers for 90+ freshmen applicants for the electrical subsystem, \& conducted
         interviews for shortlisted candidates (2024)}
-\end{itemize}
+\end{itemize}}%
+%
+\newcommand{\teachDAM}{%
+\notC{\entry{Department Academic Mentor}{Electrical Engineering, IIT Bombay}{Jul 2025 -- Apr 2026}{}}%
+\onlyC{\entry{Department Academic Mentor}{Electrical Engineering, IIT Bombay}{Jul 2025 -- Apr 2026}%
+      {Part of a 40+ member team helping onboard new sophomores}}
+\begin{itemize}
+  \item Selected from 130+ candidates through an interview process to guide upcoming sophomores\notC{;
+        mentored 10}
+  \onlyC{\item Mentored 10 sophomore students, helping them navigate curriculum planning \& extracurricular decisions}
+\end{itemize}}%
+%
+\newcommand{\teachQuantum}{%
+\entry{Learners' Space on Quantum Computing}{Maths \& Physics Club, IIT Bombay}{Jun -- Jul 2025}{}
+\begin{itemize}
+  \item Conducted a 4-week course on \textbf{quantum algorithms} \& their \textbf{Qiskit}
+        implementation for 30+ participants
+  \item Graded \& helped design assignments on superdense coding,
+        quantum teleportation, Shor's algorithm \& Grover's algorithm
+\end{itemize}}%
+%
+\newcommand{\teachINAE}{%
+\entry{INAE CEEEP Teaching Assistant}{Infosys Foundation + IIT Bombay}{Jun 2025}%
+      {Guide: Prof.\ Vikram Gadre, Dept.\ of Electrical Engineering}
+\begin{itemize}
+  \item Part of a team of four teaching associates conducting \textbf{lectures, tutorials, \& practice sessions} for a
+        faculty training course on Signals \& Systems for tier III/IV AICTE-accredited institutions
+  \onlyC{\item Evaluated tests administered to the participating professors \& provided them with pedagogical feedback
+        for conducting a similar course on Signals \& Systems at their own institutions}
+\end{itemize}}%
+%
+% Full CV: reverse-chronological order
+\onlyC{%
+  \teachDAM%
+  \teachQuantum%
+  \teachINAE%
+  \teachMRT%
+}%
+% MS / PhD / cold-mail: Mars Rover Team first, followed by mentoring & teaching
+\notC{%
+  \teachMRT%
+  \teachDAM%
+  \teachQuantum%
+  \teachINAE%
+}%

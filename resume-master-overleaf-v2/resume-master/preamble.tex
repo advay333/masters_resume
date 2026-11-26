@@ -65,6 +65,9 @@
 \newcommand{\onlyC}[1]{\iftoggle{fullcv}{#1}{}}        % full CV only
 \newcommand{\notC}[1]{\iftoggle{fullcv}{}{#1}}         % everything except full CV
 \newcommand{\onlyMS}[1]{\iftoggle{ms}{#1}{}}           % A-MS only
+\newcommand{\notMS}[1]{\iftoggle{ms}{}{#1}}            % everything except A-MS
+\newcommand{\onlyCMS}[1]{\ifboolexpr{togl{fullcv} or togl{ms}}{#1}{}}  % full CV and A-MS
+\newcommand{\notCMS}[1]{\ifboolexpr{togl{fullcv} or togl{ms}}{}{#1}}   % everything except full CV and A-MS
 \newcommand{\onlyPhD}[1]{\iftoggle{phd}{#1}{}}         % A-PhD only
 \newcommand{\onlyCM}[1]{\iftoggle{coldmail}{#1}{}}     % cold-mail only
 \newcommand{\notCM}[1]{\iftoggle{coldmail}{}{#1}}      % everything except cold-mail
