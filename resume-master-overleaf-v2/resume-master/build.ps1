@@ -1,4 +1,4 @@
-# Build all five variants and check page counts against the limits below.
+# Build all six variants and check page counts against the limits below.
 #   .\build.ps1          build (incremental)
 #   .\build.ps1 -Clean   wipe build/ first
 param([switch]$Clean)
@@ -16,6 +16,7 @@ if ($Clean -and (Test-Path build)) { Remove-Item -Recurse -Force build }
 $limits = [ordered]@{
     'resume_phd'     = @(2)
     'resume_ms'      = @(2)
+    'resume_ms_cs'   = @(2)
     'resume_onepage' = @(1)
     'resume_coldmail' = @(2)
     'cv_full'        = @(1, 2, 3, 4)

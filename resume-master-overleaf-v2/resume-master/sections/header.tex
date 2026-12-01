@@ -6,7 +6,7 @@
 \begin{minipage}[b]{0.62\linewidth}
   {\sffamily\bfseries\fontsize{28}{32}\selectfont\color{accent}\myname}\\[4pt]
   \ifdefempty{\mytagline}{}{{\small\itshape \mytagline}\\[2pt]}%
-  {\small\itshape\color{muted}\myinterests}
+  {\small\itshape\color{muted}\onlyMSCS{\myinterestscs}\notMSCS{\myinterests}}
 \end{minipage}\hfill
 \begin{minipage}[b]{0.36\linewidth}\raggedleft\sffamily\small
   \contact{\myemail}{\href{mailto:\myemail}{\myemail}}{\faEnvelope}%

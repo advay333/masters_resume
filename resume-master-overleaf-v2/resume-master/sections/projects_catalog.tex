@@ -10,7 +10,7 @@
 % ------------------------------------------------------------------
 
 \newcommand{\projSuperscalar}{%
-\entry{Superscalar Processor in VHDL~{\normalfont\sffamily\small\color{accent}\href{https://github.com/advay333/Super-Scalar-Processor-Design}{[GitHub]}}}{Course Project, Processor Design}{Jan -- Apr 2026}%
+\entry{Superscalar Processor in VHDL}{Course Project, Processor Design}{Jan -- Apr 2026}%
       {Guide: Prof.\ Virendra Singh, Dept.\ of Electrical Engineering}
 \begin{itemize}
   \onlyC{\item Built \textbf{multi-cycle \& 6-stage pipelined} IITB-RISC cores with \textbf{data forwarding, stalls, \&
@@ -46,14 +46,14 @@
 \begin{itemize}
   \item Built \textbf{KV-cache} management for the \textbf{nanoGPT-124M} model in PyTorch achieving a speedup of
         $\sim$5.3 times
-  \notB{\notMS{\item Wrote \textbf{CUDA} kernels for \textbf{matrix multiplication} \& a 2-layer \textbf{MLP} using
+  \notB{\notAllMS{\item Wrote \textbf{CUDA} kernels for \textbf{matrix multiplication} \& a 2-layer \textbf{MLP} using
         \textbf{tiling} \& streams}}
   \item \pick{Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \&
         register-level \textbf{online softmax}}%
         {Implemented \textbf{Flash Attention} as a \textbf{custom CUDA kernel} with \textbf{tiling} \& register-level
         \textbf{online softmax} with numerical error $\le 10^{-3}$, \& added \textbf{gradient checkpointing} to a
         4-layer MLP achieving $\sim$9\% reduction in activation memory}
-  \onlyCMS{\item Analyzed the distributed-training stack including \textbf{data, tensor, pipeline \& context
+  \onlyCAllMS{\item Analyzed the distributed-training stack including \textbf{data, tensor, pipeline \& context
         parallelism}, \textbf{ZeRO/FSDP} sharding (stages 1--3), pipeline schedules such as \textbf{GPipe, PipeDream}
         1F1B \& \textbf{NCCL} collective communication}
   \onlyC{\item Studied prefill/decode phases \& TTFT/TPOT metrics, \textbf{PagedAttention/vLLM} (paged KV-cache),
@@ -62,7 +62,7 @@
 \end{itemize}}
 
 \newcommand{\projMatrixUnit}{%
-\entry{Matrix Computation Unit~{\normalfont\sffamily\small\color{accent}\href{https://github.com/segf4u1t-139/EE671_Course_Project_II}{[GitHub]}}}{Course Project, VLSI Design}{Oct -- Nov 2025}%
+\entry{Matrix Computation Unit}{Course Project, VLSI Design}{Oct -- Nov 2025}%
       {Guide: Prof.\ Laxmeesha Somappa, Dept.\ of Electrical Engineering}
 \begin{itemize}
   \notB{\item Designed a Matrix Computation Unit capable of computing \textbf{inverse, multiplication, addition, \&
@@ -74,7 +74,7 @@
         processing elements}
   \item Performed \textbf{logic synthesis} \& \textbf{physical design} using \textbf{Cadence Genus \& Innovus} \& verified the
         post-design RTL
-  \onlyCMS{\item Achieved up to 100\,MHz of clock frequency with 4.43\,ns setup slack \& 0.007\,ns hold slack with 0
+  \onlyCAllMS{\item Achieved up to 100\,MHz of clock frequency with 4.43\,ns setup slack \& 0.007\,ns hold slack with 0
         violations}
 \end{itemize}}
 
@@ -88,13 +88,14 @@
 \end{itemize}}
 
 \newcommand{\projTableRL}{%
-\entry{Learning Multi-Hop Table Reasoning through RL}{Course Project, Optimization in ML}{Aug 2026 -- Ongoing}%
+\entry{Learning Multi-Hop Table Reasoning with RL}{Course Project, Optimization in ML}{Aug -- Nov 2026}%
       {Guide: Prof.\ Ganesh Ramakrishnan, Dept.\ of Computer Science \& Engineering}
 \begin{itemize}
-  \item Formulated multi-table, multi-hop question answering (\textbf{MMQA}) as a sequential entity-selection problem
-        that feeds only the selected rows to a frozen LLM reader
-  \item Training a pointer-network policy using \textbf{PPO} with potential-based reward shaping from gold SQL
-        prefixes, \& comparing \textbf{PPO} vs \textbf{GRPO} under sparse \& shaped rewards
+  \item Formulated multi-table SQL QA over \textbf{Spider \& MMQA} as an MDP (\texttt{ANCHOR}/\texttt{JOIN}/\texttt{STOP}
+        over SQLite) where a learned MLP policy selects sub-tables for an LLM \textbf{Qwen2.5-7B} reader
+  \item Conducted a study over from-scratch vs.\ Behaviour Cloning, reward shaping, \& \textbf{PPO} vs.\ \textbf{GRPO}
+  \item Showed \textbf{row-coverage reward} lifts EM by +2.9 points over BC, while PPO's critic yields at most a small
+        edge over GRPO
 \end{itemize}}
 
 % \newcommand{\projCoulombBlockade}{%
@@ -128,7 +129,7 @@
 % ------------------------------------------------------------------
 
 \newcommand{\projGrokking}{%
-\entry{Studying Grokking in MLPs~{\normalfont\sffamily\small\color{accent}\href{https://github.com/Rishith01/Characterising-Grokking}{[GitHub]}}}{Bachelor's Technical Project, IIT Bombay}{Aug 2026 -- Ongoing}%
+\entry{Studying Grokking in MLPs}{Bachelor's Technical Project, IIT Bombay}{Aug 2026 -- Ongoing}%
       {Guide: Prof.\ Jayakrishnan Nair, Dept.\ of Electrical Engineering}
 \begin{itemize}
   \item Studied \textbf{grokking} (delayed generalization) \& its theoretical mechanisms, including

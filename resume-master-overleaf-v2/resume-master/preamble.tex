@@ -1,7 +1,7 @@
 % =====================================================================
 %  preamble.tex  --  layout, fonts, macros and variant toggles
 %  Shared by every main file. Each main file defines \variant before
-%  \input{preamble}:  phd | ms | onepage | coldmail | cv
+%  \input{preamble}:  phd | ms | mscs | onepage | coldmail | cv
 % =====================================================================
 
 % ---------- Fonts ----------
@@ -37,7 +37,8 @@
 % ---------- Variant toggles ----------
 \newtoggle{onepage}   % B: 1-page condensed
 \newtoggle{fullcv}    % C: full academic CV (ETH/EPFL, website)
-\newtoggle{ms}        % A-MS: research MS flavour (coursework block)
+\newtoggle{ms}        % A-MS: research MS flavour (EE / architecture)
+\newtoggle{mscs}      % A-MS-CS: research MS flavour (CS / ML systems)
 \newtoggle{phd}       % A-PhD: PhD flavour (talks block)
 \newtoggle{coldmail}  % CM: 2-page resume for cold-mailing faculty
 \newtoggle{final}     % set in config.tex
@@ -46,6 +47,7 @@
 \ifdefstring{\variant}{onepage}{\toggletrue{onepage}}{}
 \ifdefstring{\variant}{cv}{\toggletrue{fullcv}}{}
 \ifdefstring{\variant}{ms}{\toggletrue{ms}}{}
+\ifdefstring{\variant}{mscs}{\toggletrue{mscs}}{}
 \ifdefstring{\variant}{phd}{\toggletrue{phd}}{}
 \ifdefstring{\variant}{coldmail}{\toggletrue{coldmail}}{}
 
@@ -66,8 +68,12 @@
 \newcommand{\notC}[1]{\iftoggle{fullcv}{}{#1}}         % everything except full CV
 \newcommand{\onlyMS}[1]{\iftoggle{ms}{#1}{}}           % A-MS only
 \newcommand{\notMS}[1]{\iftoggle{ms}{}{#1}}            % everything except A-MS
+\newcommand{\onlyMSCS}[1]{\iftoggle{mscs}{#1}{}}       % A-MS-CS only
+\newcommand{\notMSCS}[1]{\iftoggle{mscs}{}{#1}}        % everything except A-MS-CS
+\newcommand{\notAllMS}[1]{\ifboolexpr{togl{ms} or togl{mscs}}{}{#1}}   % everything except A-MS and A-MS-CS
 \newcommand{\onlyCMS}[1]{\ifboolexpr{togl{fullcv} or togl{ms}}{#1}{}}  % full CV and A-MS
 \newcommand{\notCMS}[1]{\ifboolexpr{togl{fullcv} or togl{ms}}{}{#1}}   % everything except full CV and A-MS
+\newcommand{\onlyCAllMS}[1]{\ifboolexpr{togl{fullcv} or togl{ms} or togl{mscs}}{#1}{}} % full CV, A-MS, A-MS-CS
 \newcommand{\onlyPhD}[1]{\iftoggle{phd}{#1}{}}         % A-PhD only
 \newcommand{\onlyCM}[1]{\iftoggle{coldmail}{#1}{}}     % cold-mail only
 \newcommand{\notCM}[1]{\iftoggle{coldmail}{}{#1}}      % everything except cold-mail
